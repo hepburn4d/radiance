@@ -31,12 +31,12 @@ function home() {
 function setupIndex() {
   setNav("guide");
   appRoot.innerHTML = header("Game setup","#/","Home","SETUP")+
-    '<section class="content-section"><div class="section-heading"><h2>Setup</h2><span>5 steps</span></div>'+content.setup.map((x,i)=>row("#/setup/"+x.id,x.title,x.summary,"0"+(i+1))).join("")+'</section>';
+    '<section class="content-section"><div class="section-heading"><h2>Setup</h2><span>5 steps</span></div>'+content.setup.map((x,i)=>row("#/setup/"+x.id,x.title,x.summary,"0"+(i+1))).join("")+'</section><div class="bottom-context">'+link("#/guide","Your First Game","context-link")+'</div>';
 }
 function phasesIndex() {
   setNav("guide");
   appRoot.innerHTML = header("Eight round phases","#/","Home","ROUND REFERENCE")+
-    '<section class="content-section"><div class="section-heading"><h2>Round sequence</h2></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,String(i+1))).join("")+'</section>';
+    '<section class="content-section"><div class="section-heading"><h2>Round sequence</h2></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,String(i+1))).join("")+'</section><div class="bottom-context">'+link("#/guide","Your First Game","context-link")+'</div>';
 }
 function guide() {
   setNav("guide");
