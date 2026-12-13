@@ -1,6 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "003";
+const BUILD_NUMBER = "004";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -10,7 +10,6 @@ const allEntries = () => [...content.setup, ...content.phases, ...content.topics
 const findEntry = id => allEntries().find(x => x.id === id);
 const link = (hash, label, cls="text-link") => '<a class="'+cls+'" href="'+esc(hash)+'">'+esc(label)+'</a>';
 const pageRef = pages => '<span class="source-ref">Rulebook · pp. '+esc(pages)+'</span>';
-const backLink = (hash,label) => link(hash,"← "+label,"back-link");
 
 function setNav(active) {
   nav.innerHTML = [
@@ -20,7 +19,7 @@ function setNav(active) {
   ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span>'+label+'</span></a>').join("");
 }
 function header(title, back="#/", label="Home", kicker="") {
-  return '<header class="page-header">'+backLink(back,label)+'<div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
+  return '<header class="page-header"><div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
 }
 function row(href,title,desc,meta="") {
   return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small>'+esc(meta)+'</small>':'')+'<span aria-hidden="true">›</span></span></a>';
@@ -58,7 +57,7 @@ function detail(entry, kind) {
   if(entry.note) html += '<aside class="note '+(entry.advice?"advice":"")+'"><strong>'+(entry.advice?"First-game suggestion":"Remember")+'</strong><p>'+esc(entry.note)+'</p></aside>';
   html += '<div class="related-block"><span class="section-label">RELATED RULES</span><div class="related-links">'+(entry.related||[]).map(id=>{const t=findEntry(id);return t?link("#/topic/"+id,t.title):""}).join("")+'</div></div>'+pageRef(entry.pages)+'</article>';
   html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,"← "+previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title+" →","sequence-link next"):'<span></span>')+'</div>';
-  appRoot.innerHTML=html;
+  appRoot.innerHTML=html+'<div class="bottom-context">'+link(isSetup?"#/setup":"#/phases",isSetup?"All setup steps":"All round phases","context-link")+"</div>";
 }
 function rules() {
   setNav("rules");
@@ -93,7 +92,7 @@ function topic(entry) {
   html+='<article class="detail-card"><p class="purpose">'+esc(entry.summary)+'</p><div class="topic-body">'+entry.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+pageRef(entry.pages)+'</article>';
   const related=content.phases.filter(x=>(x.related||[]).includes(entry.id));
   if(related.length) html+='<section class="content-section"><div class="section-heading"><h2>Used in these phases</h2></div>'+related.map(x=>row("#/phase/"+x.id,x.title,x.summary)).join("")+'</section>';
-  appRoot.innerHTML=html;
+  appRoot.innerHTML=html+'<div class="bottom-context">'+link("#/rules","All rules","context-link")+"</div>";
 }
 function render() {
   const r=route();
