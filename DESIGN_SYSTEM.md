@@ -68,6 +68,7 @@ Use tokens rather than arbitrary padding. Keep controls aligned. Avoid stacking 
 - Provide visible pressed, focus and disabled states.
 - Keep adequate space between adjacent controls.
 - Use concise, verb-first action labels.
+- A clear text label is sufficient for a button or navigation item; decorative icons or symbols are not required. Use them only when they add meaning, improve recognition or are needed for an icon-only control.
 - Icon-only controls require an unambiguous meaning and accessible name.
 - Ensure keyboard focus and accessible semantics.
 
