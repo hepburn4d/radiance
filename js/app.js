@@ -1,6 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "006";
+const BUILD_NUMBER = "007";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -19,7 +19,7 @@ function setNav(active) {
   ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span>'+label+'</span></a>').join("");
 }
 function header(title, back="#/", label="Home", kicker="") {
-  return '<header class="page-header"><div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
+  return '<header class="page-header">'+(kicker?'<div class="page-kicker">'+esc(kicker)+'</div>':'')+'<h1>'+esc(title)+'</h1></header>';
 }
 function row(href,title,desc,meta="") {
   const numberClass = /^\d+$/.test(String(meta)) ? " row-number" : "";
@@ -27,7 +27,7 @@ function row(href,title,desc,meta="") {
 }
 function home() {
   setNav("home");
-  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
+  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span></a></section><section class="home-quick">'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
 }
 function setupIndex() {
   setNav("guide");
@@ -41,7 +41,7 @@ function phasesIndex() {
 }
 function guide() {
   setNav("guide");
-  appRoot.innerHTML = header("Your First Game","#/","Home","GUIDED JOURNEY")+
+  appRoot.innerHTML = header("Your First Game","#/","Home","")+
     '<section class="content-section"><div class="section-heading"><h2>Setup</h2><span>5 steps</span></div>'+content.setup.map((x,i)=>row("#/setup/"+x.id,x.title,x.summary,"0"+(i+1))).join("")+'</section>'+
     '<section class="content-section"><div class="section-heading"><h2>Your first round</h2><span>8 phases</span></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,String(i+1))).join("")+'</section>'+
     '<section class="content-section">'+row("#/topic/shade","Later rounds and the Shade","What changes after your first round")+'</section>';
@@ -62,8 +62,8 @@ function detail(entry, kind) {
 }
 function rules() {
   setNav("rules");
-  appRoot.innerHTML=header("Rules","#/","Home","REFERENCE LIBRARY")+
-    '<form class="search-box" id="search-form"><label for="rule-search">Search rules and game terms</label><div class="search-control"><input id="rule-search" name="q" type="search" placeholder="e.g. Threat, Echo, Rest" autocomplete="off"><button type="submit" aria-label="Search">⌕</button></div></form>'+
+  appRoot.innerHTML=header("Rules","#/","Home","")+
+    '<form class="search-box" id="search-form"><div class="search-control"><input id="rule-search" name="q" type="search" placeholder="Search rules and game terms" aria-label="Search rules and game terms" autocomplete="off"><button type="submit" aria-label="Search">⌕</button></div></form>'+
     '<section class="content-section"><div class="section-heading"><h2>Round phases</h2></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,""+(i+1))).join("")+'</section>'+
     '<section class="content-section"><div class="section-heading"><h2>Key concepts</h2></div>'+content.topics.map(x=>row("#/topic/"+x.id,x.title,x.summary,"pp. "+x.pages)).join("")+'</section>';
   document.getElementById("search-form").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("rule-search").value.trim();location.hash="#/search?q="+encodeURIComponent(q);});
@@ -78,7 +78,7 @@ function searchResults(q) {
     return {x,score};
   }).filter(r=>!query||r.score>0).sort((a,b)=>b.score-a.score);
   let html=header("Search rules","#/rules","Rules","LOCAL SEARCH");
-  html+='<form class="search-box" id="search-form"><label for="rule-search">Search rules and game terms</label><div class="search-control"><input id="rule-search" name="q" type="search" value="'+esc(q)+'" placeholder="e.g. Threat, Echo, Rest"><button type="submit" aria-label="Search">⌕</button></div></form>';
+  html+='<form class="search-box" id="search-form"><div class="search-control"><input id="rule-search" name="q" type="search" value="'+esc(q)+'" placeholder="Search rules and game terms" aria-label="Search rules and game terms"><button type="submit" aria-label="Search">⌕</button></div></form>';
   html+='<section class="content-section"><div class="section-heading"><h2>'+(query?results.length+" results":"Search all references")+'</h2></div>';
   if(!query) html+='<p class="muted-copy">Try an official term, phase name or game mechanic.</p>';
   else if(!results.length) html+='<div class="empty-state"><strong>No matching rules</strong><p>Try another word or an official game term.</p></div>';
