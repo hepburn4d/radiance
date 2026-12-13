@@ -1,0 +1,19 @@
+{
+  "name": "Radiance Game Companion",
+  "short_name": "Radiance",
+  "description": "A mobile-first solo reference companion for the Radiance board game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0cc",
+  "theme_color": "#fff0cc",
+  "icons": [
+    {
+      "src": "assets/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
