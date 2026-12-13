@@ -115,7 +115,8 @@
         "quest-area",
         "effects",
         "treachery"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "action-set",
@@ -133,7 +134,8 @@
         "skills",
         "growth",
         "defeat"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "engagement",
@@ -149,7 +151,8 @@
       "related": [
         "quest-area",
         "wounds"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "darkness",
@@ -167,7 +170,8 @@
       "related": [
         "treachery",
         "effects"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "explore",
@@ -185,7 +189,8 @@
       "related": [
         "travel",
         "growth"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "attack",
@@ -204,7 +209,8 @@
       "related": [
         "wounds",
         "growth"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "defend",
@@ -221,7 +227,8 @@
       "related": [
         "wounds",
         "defeat"
-      ]
+      ],
+      "type": "phase"
     },
     {
       "id": "refresh",
@@ -243,7 +250,8 @@
         "companion",
         "deck",
         "shade"
-      ]
+      ],
+      "type": "phase"
     }
   ],
   "topics": [
@@ -257,7 +265,8 @@
         "Ability Growth unlocks skills, recruits cards from the Hobby market and upgrades Basic cards in hand.",
         "Character Growth improves hand size, Light production, Physical Rest and access to permanent Boosters.",
         "Growth can happen at almost any time during a round, except while resolving an effect, applying AP to enemies during Attack, or resolving enemy attacks during Defend."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "effects",
@@ -270,7 +279,8 @@
         "Response effects are triggered by an event, often signalled by “when”, “whenever” or “after”. Eager effects can be resolved despite certain normal restrictions; follow their conditions.",
         "Follow phase restrictions. Finish one effect before starting another. “When” effects and relevant passive effects can interrupt immediately; “after” effects wait until the triggering effect is complete. If an effect says “then”, fully resolve the preceding part first.",
         "Resolve as much of an effect as possible, skipping parts you cannot resolve. If a card has multiple effects, choose their order while respecting each effect's timing."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "skills",
@@ -281,7 +291,8 @@
         "Unlocked: its cube has been moved to reveal the unlocked icon. Ready: its cube shows its element, not the exhausted face. Active: its cube's element matches the element on the Booster card played this round.",
         "If a skill is inactive, you may exhaust it to make it active for the rest of the round. This is the exception that allows an exhausted skill to be used.",
         "A once-per-round skill can also be used a second time in a round by exhausting it."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "traits",
@@ -292,7 +303,8 @@
         "Traits are bold, italicised words or icons on player cards, enemies and Locations. Traits have no effect by themselves; other effects may refer to them.",
         "“In your action set” means traits on any of the four cards in your Action Set. “In play” includes cards in your Action Set and cards attached to enemies or Locations.",
         "Added or removed traits last until the end of the current round."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "echo",
@@ -302,7 +314,8 @@
       "body": [
         "If your discard pile is empty, you have no Echo.",
         "When an effect begins resolving, your Echo is treated as a snapshot and does not change until that effect is fully resolved. The exception is when an effect uses “then”: your Echo updates before the text after “then” resolves."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "attachments",
@@ -313,7 +326,8 @@
         "To attach a card, place it from your hand underneath an enemy or Location, with its text box visible.",
         "Attachments move with an enemy between the Quest and Player areas.",
         "When an attached enemy leaves play or an attached Location is explored, discard its attached cards to your discard pile. Traits on attached cards count as “in play”, but not as part of your Action Set."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "wounds",
@@ -325,7 +339,8 @@
         "An immediate enemy attack interrupts the normal round sequence and is defended normally. That enemy still attacks again during the normal Defend phase if it remains in your Player area.",
         "Taking or dealing yourself wounds is direct damage, not an enemy attack, and cannot be defended. Wounds dealt directly to an enemy are also direct damage: enemy defence does not reduce them, and they are not combined with AP during Attack.",
         "Heal removes wounds from your Luminary; healing effects cannot heal enemies."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "deck",
@@ -335,7 +350,8 @@
       "body": [
         "When your deck is empty and you need to draw more cards—during Refresh or because an effect instructs you to draw—shuffle your discard pile and return it to the deck space.",
         "Before doing so, advance one space on the Corruption track."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "treachery",
@@ -347,7 +363,8 @@
         "Otherwise, resolve the Treachery's When Completed effect. Remove Progress equal to its Progress Value.",
         "Draw a new Treachery and place it over the completed one so completed legacy effects remain visible and active. Transfer any surplus Progress to the new active Treachery.",
         "The active Treachery's legacy effect does not apply until that Treachery is completed."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "shade",
@@ -358,7 +375,8 @@
         "The Shade card defines its reveal rules, Final Locations, special conditions and loss limits. The default reveal timing is at the end of the next Staging after travelling to a Final Location, unless the Shade card says otherwise.",
         "To win, defeat the Shade, explore the Final Location and survive to the end of the round after both conditions are complete. They do not need to happen in the same turn or in a particular order.",
         "The Final Location is not left after it is explored. It is rotated 90 degrees to show it is exhausted. No XP is gained for exploring it. Follow its continuing effects and the Shade card's rules."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "companion",
@@ -369,7 +387,8 @@
         "Place the Companion with its Basic side face up during setup. Exhaust it to add its Explore value to your Explore card during Action Set; make a separate attack against one enemy in your Player area during Attack; defend one enemy attack as its sole target during Defend; or use its exhaust ability once per round.",
         "Your Companion readies during Refresh. Its passive ability remains active while exhausted. Its destroy ability can be used while exhausted.",
         "If its flip condition is met, flip it to its Advanced side permanently. If it was exhausted when it flips, it remains exhausted."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "quest-area",
@@ -380,7 +399,8 @@
         "The Quest area holds revealed enemies that have not yet engaged. Fast enemies are placed to the right/front and Slow enemies to the left/back.",
         "During Engagement, move the required number of rightmost enemies into the Player area. Attachments move with their enemy.",
         "Enemies in the Player area are the targets for Attack and the source of attacks during Defend."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "travel",
@@ -391,7 +411,8 @@
         "A Location is fully explored when its Progress reaches or exceeds its Explore Value, which includes the current Resistance Track value.",
         "Gain its XP reward and travel immediately. Choose a destination, resolve distance, arrive and advance Shade Influence.",
         "Travel distance includes coordinate differences, Obstacle tokens, Path tokens and Locations deferred while choosing a destination. Arrival may resolve tokens, Paths, Beacons, deferred Locations and Shade Influence."
-      ]
+      ],
+      "type": "topic"
     },
     {
       "id": "defeat",
@@ -403,7 +424,8 @@
         "You reach the Corruption limit on your Shade card.",
         "You reach the completed-Treachery limit on your Shade card.",
         "You cannot afford the Light cost of the three cheapest cards in your hand when playing the Action Set."
-      ]
+      ],
+      "type": "topic"
     }
   ]
 }
