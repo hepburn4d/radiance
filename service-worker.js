@@ -1,4 +1,4 @@
-const CACHE_NAME = "radiance-companion-v5";
+const CACHE_NAME = "radiance-companion-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
