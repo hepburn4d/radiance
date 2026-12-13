@@ -1,0 +1,120 @@
+const appRoot = document.getElementById("app");
+const nav = document.getElementById("bottom-nav");
+let content = null;
+let lastRoute = "#/rules";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const route = () => location.hash || "#/";
+const allEntries = () => [...content.setup, ...content.phases, ...content.topics];
+const findEntry = id => allEntries().find(x => x.id === id);
+const link = (hash, label, cls="text-link") => '<a class="'+cls+'" href="'+esc(hash)+'">'+esc(label)+'</a>';
+const pageRef = pages => '<span class="source-ref">Rulebook · pp. '+esc(pages)+'</span>';
+const backLink = (hash,label) => link(hash,"← "+label,"back-link");
+
+function setNav(active) {
+  nav.innerHTML = [
+    ["home","Home","#/"],
+    ["guide","Guide","#/guide"],
+    ["rules","Rules","#/rules"]
+  ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span class="nav-mark" aria-hidden="true"></span><span>'+label+'</span></a>').join("");
+}
+function header(title, back="#/", label="Home", kicker="") {
+  return '<header class="page-header">'+backLink(back,label)+'<div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
+}
+function row(href,title,desc,meta="") {
+  return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small>'+esc(meta)+'</small>':'')+'<span aria-hidden="true">›</span></span></a>';
+}
+function home() {
+  setNav("home");
+  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div><p>Learn the journey. Find the rule. Keep playing.</p></div></div><section class="home-primary"><div class="section-label">START HERE</div><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span><b aria-hidden="true">→</b></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/guide","Game setup","Five setup steps") + row("#/rules","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section><p class="home-footnote">A reference for the physical game. Your tabletop remains the source of game state.</p></section>';
+}
+function guide() {
+  setNav("guide");
+  appRoot.innerHTML = header("Your First Game","#/","Home","GUIDED JOURNEY")+
+    '<section class="content-section"><div class="section-heading"><h2>Setup</h2><span>5 steps</span></div>'+content.setup.map((x,i)=>row("#/setup/"+x.id,x.title,x.summary,"0"+(i+1))).join("")+'</section>'+
+    '<section class="content-section"><div class="section-heading"><h2>Your first round</h2><span>8 phases</span></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,String(i+1))).join("")+'</section>'+
+    '<section class="content-section">'+row("#/topic/shade","Later rounds and the Shade","What changes after your first round")+'</section>';
+}
+function detail(entry, kind) {
+  const isSetup = kind==="setup";
+  const list = isSetup ? content.setup : content.phases;
+  const index = list.findIndex(x=>x.id===entry.id);
+  const previous = index>0 ? list[index-1] : (isSetup ? null : content.setup[content.setup.length-1]);
+  const next = index<list.length-1 ? list[index+1] : (isSetup ? content.phases[0] : null);
+  setNav("guide");
+  let html = header(entry.title,"#/guide","All steps",isSetup?("SETUP · "+(index+1)+" OF 5"):("FIRST ROUND · PHASE "+(index+1)+" OF 8"));
+  html += '<article class="detail-card"><p class="purpose">'+esc(entry.purpose)+'</p><ol class="step-list">'+entry.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>';
+  if(entry.note) html += '<aside class="note '+(entry.advice?"advice":"")+'"><strong>'+(entry.advice?"First-game suggestion":"Remember")+'</strong><p>'+esc(entry.note)+'</p></aside>';
+  html += '<div class="related-block"><span class="section-label">RELATED RULES</span><div class="related-links">'+(entry.related||[]).map(id=>{const t=findEntry(id);return t?link("#/topic/"+id,t.title):""}).join("")+'</div></div>'+pageRef(entry.pages)+'</article>';
+  html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,"← "+previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title+" →","sequence-link next"):'<span></span>')+'</div>';
+  appRoot.innerHTML=html;
+}
+function rules() {
+  setNav("rules");
+  appRoot.innerHTML=header("Rules","#/","Home","REFERENCE LIBRARY")+
+    '<form class="search-box" id="search-form"><label for="rule-search">Search rules and game terms</label><div class="search-control"><input id="rule-search" name="q" type="search" placeholder="e.g. Threat, Echo, Rest" autocomplete="off"><button type="submit" aria-label="Search">⌕</button></div></form>'+
+    '<section class="content-section"><div class="section-heading"><h2>Round phases</h2></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,""+(i+1))).join("")+'</section>'+
+    '<section class="content-section"><div class="section-heading"><h2>Key concepts</h2></div>'+content.topics.map(x=>row("#/topic/"+x.id,x.title,x.summary,"pp. "+x.pages)).join("")+'</section>';
+  document.getElementById("search-form").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("rule-search").value.trim();location.hash="#/search?q="+encodeURIComponent(q);});
+}
+function searchResults(q) {
+  setNav("rules");
+  const query=q.toLowerCase();
+  const results=allEntries().map(x=>{
+    const hay=[x.title,x.summary,x.purpose,...(x.steps||[]),...(x.body||[]),...(x.related||[])].join(" ").toLowerCase();
+    const title=x.title.toLowerCase();
+    const score=!query?0:(title===query?100:title.includes(query)?80:hay.includes(query)?40:0);
+    return {x,score};
+  }).filter(r=>!query||r.score>0).sort((a,b)=>b.score-a.score);
+  let html=header("Search rules","#/rules","Rules","LOCAL SEARCH");
+  html+='<form class="search-box" id="search-form"><label for="rule-search">Search rules and game terms</label><div class="search-control"><input id="rule-search" name="q" type="search" value="'+esc(q)+'" placeholder="e.g. Threat, Echo, Rest"><button type="submit" aria-label="Search">⌕</button></div></form>';
+  html+='<section class="content-section"><div class="section-heading"><h2>'+(query?results.length+" results":"Search all references")+'</h2></div>';
+  if(!query) html+='<p class="muted-copy">Try an official term, phase name or game mechanic.</p>';
+  else if(!results.length) html+='<div class="empty-state"><strong>No matching rules</strong><p>Try another word or an official game term.</p></div>';
+  else html+=results.map(({x})=>row("#/"+(x.type==="setup"?"setup/":x.type==="phase"?"phase/":"topic/")+x.id,x.title,x.summary,"pp. "+x.pages)).join("");
+  html+='</section>';
+  appRoot.innerHTML=html;
+  document.getElementById("search-form").addEventListener("submit",e=>{e.preventDefault();location.hash="#/search?q="+encodeURIComponent(document.getElementById("rule-search").value.trim());});
+}
+function topic(entry) {
+  setNav("rules");
+  let html=header(entry.title,"#/rules","Rules","REFERENCE TOPIC");
+  html+='<article class="detail-card"><p class="purpose">'+esc(entry.summary)+'</p><div class="topic-body">'+entry.body.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+pageRef(entry.pages)+'</article>';
+  const related=content.phases.filter(x=>(x.related||[]).includes(entry.id));
+  if(related.length) html+='<section class="content-section"><div class="section-heading"><h2>Used in these phases</h2></div>'+related.map(x=>row("#/phase/"+x.id,x.title,x.summary)).join("")+'</section>';
+  appRoot.innerHTML=html;
+}
+function render() {
+  const r=route();
+  if(r==="#/"||r==="#"){home();return;}
+  if(r==="#/guide"){guide();return;}
+  if(r==="#/rules"){rules();return;}
+  if(r==="#/search"){searchResults("");return;}
+  if(r.startsWith("#/search?")){const q=new URLSearchParams(r.split("?")[1]).get("q")||"";searchResults(q);return;}
+  const parts=r.slice(2).split("/");
+  if(parts[0]==="setup"||parts[0]==="phase"){
+    const entry=findEntry(parts[1]);
+    if(entry){detail(entry,parts[0]);return;}
+  }
+  if(parts[0]==="topic"){
+    const entry=findEntry(parts[1]);
+    if(entry){topic(entry);return;}
+  }
+  setNav("");
+  appRoot.innerHTML=header("Page not found","#/","Home","REFERENCE")+'<div class="empty-state"><p>That reference could not be found.</p>'+link("#/rules","Browse rules")+'</div>';
+}
+async function start() {
+  try {
+    const response=await fetch("data/content.json");
+    if(!response.ok) throw new Error("Content unavailable");
+    content=await response.json();
+    render();
+    window.addEventListener("hashchange",render);
+    if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+    }
+  } catch(e) {
+    appRoot.innerHTML='<div class="empty-state"><h1>Radiance</h1><p>The reference library could not be loaded. Please refresh when you are online.</p></div>';
+  }
+}
+start();
