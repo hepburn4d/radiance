@@ -217,3 +217,100 @@ The Shade card defines the encounter and may add special conditions. The general
 - This is a concise guide, not a replacement for card text. Card-specific effects and timing still need to be read and resolved as written.
 - The phase screens should not imply the app tracks physical pieces or makes decisions for the player.
 - No calculators, counters, player-state tracking or automated turn progression are included in this draft.
+
+
+## Contextual rules references
+
+These are intended as short, independently accessible reference panels linked from the guide where relevant. They are not additional turn phases.
+
+### Growth
+Spend XP to advance one space to the right on either Growth track. Pay that space's XP cost, move the cube and gain the benefits printed on the new space. Growth can happen at almost any time during a round, except while resolving an effect, applying AP to enemies during Attack, or resolving enemy attacks during Defend.
+
+- **Ability Growth** unlocks skills, recruits cards from the Hobby market and upgrades Basic cards in hand.
+- **Character Growth** improves hand size, Light production, Physical Rest and access to permanent Boosters.
+- Resolve new Ability Growth benefits immediately and only once. New permanent Booster cards require paying their Light cost and the costs of already-equipped permanent Boosters with the same element.
+
+**Source:** Rulebook pp.23–25.
+
+### Effects and timing
+Effects change the game state. They appear on player cards and skills, enemies, Locations and Treacheries.
+
+- **Passive:** Ongoing and mandatory when its conditions are met.
+- **Once-per-round:** Normally optional, unless marked mandatory; usable once per round, subject to the skill exception below.
+- **Unrestricted:** Normally optional and may be resolved as often as desired when its conditions are met; some are mandatory.
+- **Response:** Triggered by an event, usually signalled by “when”, “whenever” or “after”. Resolve it once per triggering event.
+- **Eager:** Can be resolved despite certain normal restrictions, including some restrictions on which card actions or skills can be used. Follow any conditions in the effect text.
+
+Follow phase restrictions. “Start of” and “End of” effects must be resolved at the corresponding point. In general, finish one effect before starting another; “when” effects and relevant passive effects can interrupt immediately, while “after” effects wait until the triggering effect is complete. If an effect says “then”, you must fully resolve the preceding part to resolve the part after “then”. Resolve as much of an effect as possible, skipping parts you cannot resolve. If a card has multiple effects, choose their order while respecting each effect's timing.
+
+**Source:** Rulebook pp.26–31.
+
+### Skills
+A skill normally needs to be **unlocked, ready and active** to be used.
+
+- **Unlocked:** Its cube has been moved to reveal the unlocked icon.
+- **Ready:** Its cube shows its element, not the exhausted face.
+- **Active:** Its cube's element matches the element on the Booster card played this round.
+
+If a skill is inactive, you may exhaust it to make it active for the rest of the round. This is the exception that allows an exhausted skill to be used. A once-per-round skill can also be used a second time in a round by exhausting it.
+
+**Source:** Rulebook pp.34–35.
+
+### Traits
+Traits are bold, italicised words or icons on player cards, enemies and Locations. Traits have no effect by themselves; other effects may refer to them.
+
+- “In your action set” means traits on any of the four cards in your Action Set.
+- “In play” includes cards in your Action Set and cards attached to enemies or Locations.
+- Added or removed traits last until the end of the current round.
+
+Location cards and Wayfarer cards use icons as traits.
+
+**Source:** Rulebook p.32.
+
+### Echo
+Your Echo is the card currently on top of your discard pile. If your discard pile is empty, you have no Echo.
+
+When an effect begins resolving, your Echo is treated as a snapshot and does not change until that effect is fully resolved. The exception is when an effect uses “then”: your Echo updates before the text after “then” resolves.
+
+**Source:** Rulebook p.33.
+
+### Attached cards
+To attach a card, place it from your hand underneath an enemy or Location, with its text box visible. Attachments move with an enemy between the Quest and Player areas. When an attached enemy leaves play or an attached Location is explored, discard its attached cards to your discard pile. Traits on attached cards count as “in play”, but not as part of your Action Set.
+
+**Source:** Rulebook p.36.
+
+### Wounds, attacks and healing
+- Enemy attacks are resolved during Defend, one at a time. Matching defence cards from hand and/or the top of your deck can reduce each attack.
+- An immediate enemy attack interrupts the normal round sequence and is defended normally. That enemy still attacks again during the normal Defend phase if it remains in your Player area.
+- “Take wounds” or “deal yourself wounds” is direct damage, not an enemy attack, and cannot be defended.
+- Wounds dealt directly to an enemy are also direct damage: enemy defence does not reduce them, and they are not combined with AP during Attack.
+- “Heal X” removes X wounds from your Luminary; healing effects cannot heal enemies.
+
+**Source:** Rulebook pp.36–37.
+
+### Empty deck and reshuffling
+When your deck is empty and you need to draw more cards—during Refresh or because an effect instructs you to draw—shuffle your discard pile and return it to the deck space. Before doing so, advance one space on the Corruption track.
+
+**Source:** Rulebook p.37.
+
+### Treachery completion
+When Progress on the active Treachery reaches or exceeds its Progress Value:
+
+1. Check whether the Shade's completed-Treachery limit has been reached. If so, you lose immediately.
+2. Otherwise, resolve the Treachery's When Completed effect.
+3. Remove Progress equal to its Progress Value.
+4. Draw a new Treachery and place it over the completed one so completed legacy effects remain visible and active.
+5. Transfer any surplus Progress to the new active Treachery.
+
+The active Treachery's legacy effect does not apply until that Treachery is completed.
+
+**Source:** Rulebook pp.30, 52–53.
+
+---
+
+## Content validation notes
+
+- The Darkness/Explore wording was checked against rulebook pp.50–54: EP is fully allocated during Darkness; EP allocated to the Location becomes Progress during Explore.
+- Action Set payment was checked against pp.46–47: all three cards must be played and their combined Light cost paid; the Explore card is not paid for again.
+- Keep the distinct defeat condition from p.42 visible in the quick reference: insufficient Light to pay the cost of the three cheapest cards in hand when playing the Action Set. The chosen three cards must also be affordable when played (p.47).
+- The contextual panels should be opened from relevant terms in the guide and remain independently accessible from Rules.
