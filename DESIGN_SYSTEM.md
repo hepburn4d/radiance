@@ -56,7 +56,10 @@ Use tokens rather than arbitrary padding. Keep controls aligned. Avoid stacking 
 
 - Mobile portrait is the primary target.
 - Use the viewport efficiently.
-- Keep primary navigation stable and predictable.
+- Keep primary navigation stable and predictable, anchored to the lower edge on mobile.
+- Avoid top-of-screen back arrows; place contextual return actions near the bottom of the content instead.
+- Keep the page title area free of navigation controls.
+- Use the persistent bottom navigation for primary destinations and a single contextual bottom action for returning to a parent list where needed.
 - Prefer one main content region per screen.
 - Avoid nested scroll areas and horizontal scrolling.
 - Expand gracefully on tablet and desktop without changing the mobile information hierarchy.
@@ -67,6 +70,7 @@ Use tokens rather than arbitrary padding. Keep controls aligned. Avoid stacking 
 - Aim for touch targets of at least 44 × 44 CSS pixels.
 - Provide visible pressed, focus and disabled states.
 - Keep adequate space between adjacent controls.
+- Prefer frequently used actions within comfortable thumb reach in the lower part of the screen.
 - Use concise, verb-first action labels.
 - A clear text label is sufficient for a button or navigation item; decorative icons or symbols are not required. Use them only when they add meaning, improve recognition or are needed for an icon-only control.
 - Icon-only controls require an unambiguous meaning and accessible name.
