@@ -1,6 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "002";
+const BUILD_NUMBER = "003";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -17,7 +17,7 @@ function setNav(active) {
     ["home","Home","#/"],
     ["guide","Guide","#/guide"],
     ["rules","Rules","#/rules"]
-  ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span class="nav-mark" aria-hidden="true"></span><span>'+label+'</span></a>').join("");
+  ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span>'+label+'</span></a>').join("");
 }
 function header(title, back="#/", label="Home", kicker="") {
   return '<header class="page-header">'+backLink(back,label)+'<div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
@@ -27,7 +27,17 @@ function row(href,title,desc,meta="") {
 }
 function home() {
   setNav("home");
-  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><div class="section-label">START HERE</div><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span><b aria-hidden="true">→</b></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/guide","Game setup","Five setup steps") + row("#/rules","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
+  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span><b aria-hidden="true">→</b></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
+}
+function setupIndex() {
+  setNav("guide");
+  appRoot.innerHTML = header("Game setup","#/","Home","SETUP")+
+    '<section class="content-section"><div class="section-heading"><h2>Setup</h2><span>5 steps</span></div>'+content.setup.map((x,i)=>row("#/setup/"+x.id,x.title,x.summary,"0"+(i+1))).join("")+'</section>';
+}
+function phasesIndex() {
+  setNav("guide");
+  appRoot.innerHTML = header("Eight round phases","#/","Home","ROUND REFERENCE")+
+    '<section class="content-section"><div class="section-heading"><h2>Round sequence</h2></div>'+content.phases.map((x,i)=>row("#/phase/"+x.id,x.title,x.summary,String(i+1))).join("")+'</section>';
 }
 function guide() {
   setNav("guide");
@@ -89,6 +99,8 @@ function render() {
   const r=route();
   if(r==="#/"||r==="#"){home();return;}
   if(r==="#/guide"){guide();return;}
+  if(r==="#/setup"){setupIndex();return;}
+  if(r==="#/phases"){phasesIndex();return;}
   if(r==="#/rules"){rules();return;}
   if(r==="#/search"){searchResults("");return;}
   if(r.startsWith("#/search?")){const q=new URLSearchParams(r.split("?")[1]).get("q")||"";searchResults(q);return;}
