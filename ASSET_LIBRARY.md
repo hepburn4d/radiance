@@ -1,11 +1,17 @@
 # Radiance Companion — Asset Library
 
-**Status:** Inventory structure approved; no extracted game artwork approved for public redistribution.  
+**Status:** Inventory structure approved; initial visual direction agreed; public redistribution rights still to be confirmed.  
 **Purpose:** Catalogue visual references and application-ready assets with provenance and usage rights.
 
 ## Asset policy
 
-The supplied Radiance PDFs are visual reference sources. Their availability in this project does not, by itself, grant permission to redistribute logos, illustrations, card art, board art, icons or other copyrighted material in a public GitHub repository or deployed website.
+The user has agreed the following initial visual approach for the companion:
+
+- Use the main Radiance box-cover art as the initial branded visual.
+- Use placeholders for other decorative artwork rather than extracting a broad set of illustrations.
+- Use selected images of cards and instruction pages from the supplied publicly shared PDFs where they materially help explain a component, setup step or rule.
+
+This is the project's design direction, not a legal determination of copyright status. Public availability does not necessarily mean an image is licensed for redistribution, cropping or adaptation. Before the public repository or deployed site is released with these images, confirm that the relevant licence or permission covers the intended use. Keep a record of the rights basis and any attribution requirements. Until confirmed, treat extracted images as provisional and do not represent the rights check as complete.
 
 Keep two categories separate:
 
@@ -25,14 +31,14 @@ PDF page numbers refer to the PDF page index; printed rulebook page numbers may 
 
 | Path | Intended contents | Status |
 |---|---|---|
-| assets/brand/ | Approved logo files and brand marks | Awaiting rights review |
-| assets/artwork/ | Approved backgrounds and illustrations | Awaiting rights review |
-| assets/icons/game/ | Approved game-specific symbols | Awaiting rights review |
+| assets/brand/ | Main box-cover image for initial app branding; no separate logo extraction planned yet | User-approved direction; rights confirmation pending |
+| assets/artwork/ | Placeholder artwork initially; avoid additional game illustrations | Placeholders planned |
+| assets/icons/game/ | Placeholder symbols initially; selected card imagery may be used as reference visuals | Rights confirmation pending |
 | assets/icons/interface/ | Original interface icons or approved icon set | Awaiting selection |
 | assets/components/ | Original card frames, panels and decorative UI | Create as needed |
-| assets/reference/ | Public-safe visual references and documentation | Curated references only |
+| assets/reference/ | Selected card and instruction-page images used to explain gameplay | Curated; page/source and rights record required |
 
-Folder README files describe intended use. Do not add copyrighted source-page images without approval.
+Folder README files describe intended use. The agreed asset approach is to keep the main box-cover art as the sole initial decorative game image, use neutral placeholders for other artwork, and selectively include card/instruction-page images as functional visual references once their public-use rights are confirmed.
 
 ## Initial visual observations
 
@@ -50,7 +56,7 @@ For each application asset, record its name and filename, category, source/creat
 ## Asset acceptance checklist
 
 - [ ] Source and creator identified
-- [ ] Licence or permission verified for public use
+- [ ] Licence or permission verified for public use (public availability alone is not sufficient)
 - [ ] Modification and cropping permissions checked
 - [ ] Attribution requirements recorded
 - [ ] File optimised for web use
@@ -67,4 +73,4 @@ For each application asset, record its name and filename, category, source/creat
 
 ## Future work
 
-Once permission is known, assess whether the official logo, selected game symbols and a small number of illustrations can be included. Until then, use original interface graphics, CSS shapes and appropriately licensed generic icons.
+Next: identify the main box-cover image in the supplied rulebook PDF, then shortlist only the card and instruction-page images that materially improve understanding. Record the PDF page, intended app use, crop, source and rights basis for each. Use placeholders for other artwork and original interface graphics/CSS shapes for the app chrome. Confirm the public redistribution/adaptation rights before publishing extracted images in the public repository or deployed site.
