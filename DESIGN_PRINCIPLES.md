@@ -19,12 +19,13 @@ The physical game remains the source of game state. Resource and enemy tracking 
 4. **Minimise scrolling.** Fit primary tasks within the mobile viewport where practical. Break long processes into focused steps. Scrolling is acceptable for genuinely long reference content, not as the default interaction model.
 5. **Use space deliberately.** Avoid oversized headings, excessive padding, redundant cards and nested scroll areas. Preserve enough breathing room for legibility and touch.
 6. **Mobile and touch first.** Prioritise portrait iPhone use, readable type, one-handed reach where practical and mobile Safari.
-7. **Reveal detail on demand.** Show the essential instruction first; offer explanations, examples, exceptions and citations when requested.
-8. **Consistency everywhere.** Reuse shared colour, typography, spacing, icon, border, control and navigation tokens.
-9. **Radiance identity, digital clarity.** Draw from the PDFs' parchment, violet, navy and gold visual language without copying printed page layouts wholesale.
-10. **Accurate and traceable rules.** Official documentation is authoritative. Distinguish rules, app explanations, examples and unresolved ambiguities. Include printed page references.
-11. **Progressive learning.** The first-game journey is guided and sequential, but every setup step and round phase is also independently accessible.
-12. **Expand without clutter.** Future features must not compromise the simplicity of the initial release. Reserve sensible architecture, but do not show dead buttons or unfinished destinations.
+7. **Lower-screen interaction.** Where possible, keep clicks and touch targets in the lower part of the UI, within comfortable thumb reach. Avoid making users repeatedly move between the top and bottom of the phone to navigate or complete a task.
+8. **Reveal detail on demand.** Show the essential instruction first; offer explanations, examples, exceptions and citations when requested.
+9. **Consistency everywhere.** Reuse shared colour, typography, spacing, icon, border, control and navigation tokens.
+10. **Radiance identity, digital clarity.** Draw from the PDFs' parchment, violet, navy and gold visual language without copying printed page layouts wholesale.
+11. **Accurate and traceable rules.** Official documentation is authoritative. Distinguish rules, app explanations, examples and unresolved ambiguities. Include printed page references.
+12. **Progressive learning.** The first-game journey is guided and sequential, but every setup step and round phase is also independently accessible.
+13. **Expand without clutter.** Future features must not compromise the simplicity of the initial release. Reserve sensible architecture, but do not show dead buttons or unfinished destinations.
 
 ## Screen and interaction rules
 
@@ -35,6 +36,9 @@ The physical game remains the source of game state. Resource and enemy tracking 
 - Avoid repeating information already obvious from context.
 - Prefer compact persistent navigation over deep menu trees.
 - Keep navigation and controls in consistent positions.
+- Prefer bottom-positioned navigation and primary actions where practical, especially for frequent one-handed use.
+- Avoid duplicate navigation actions on the same screen (for example, Home at both the top and bottom).
+- Avoid top-positioned back controls when a consistent lower-screen navigation pattern can provide the same clear route without extra thumb travel.
 - Use icons with labels when an icon alone may be ambiguous.
 - Never rely on colour alone to communicate meaning.
 - Avoid horizontal scrolling and nested scroll containers for ordinary content.
