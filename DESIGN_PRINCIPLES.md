@@ -31,6 +31,7 @@ The physical game remains the source of game state. Resource and enemy tracking 
 - One primary purpose per screen.
 - One visually dominant primary action at a time.
 - Use short action labels; avoid explanatory copy on buttons.
+- When a control has a clear text label, the words are sufficient: decorative icons, dots, arrows or other symbols are optional and should be omitted unless they add necessary meaning. Do not add an icon merely to fill space.
 - Avoid repeating information already obvious from context.
 - Prefer compact persistent navigation over deep menu trees.
 - Keep navigation and controls in consistent positions.
