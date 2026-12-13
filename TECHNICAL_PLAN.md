@@ -146,7 +146,7 @@ Requirements:
 - Related references by ID, not duplicated text.
 - Search index generated from approved content, or kept as a simple derived static file.
 
-Do not put copyrighted card text or artwork into the data unless permission and scope have been established.
+Do not put copyrighted card text or artwork into the data unless permission and scope have been established. The asset direction agreed for this project is: use the main Radiance box-cover art as the app's initial branded visual; use placeholders for other decorative artwork; and use selected card and instruction-page images from the supplied publicly shared PDFs where they genuinely clarify a physical component or rule. Record each selected image's PDF page, crop and purpose in ASSET_LIBRARY.md. Public availability alone does not necessarily establish permission to redistribute or adapt an image in a public repository or deployed app, so confirm the applicable rights/permission before public release. Until then, treat extracted images as provisional project assets and do not assume the rights check is complete.
 
 ## 5. Search
 
@@ -263,7 +263,7 @@ Each stage should be a separate reviewed change. Do not start the next feature u
 
 ### Still needs confirmation
 - GitHub Pages source and published URL.
-- Rights/permission for any game logo, icon or artwork reused from the PDFs.
+- Confirm the redistribution/adaptation rights for the selected box-cover, card and instruction-page images before public release.
 - Final content approval. PR #6 is merged as the agreed structure, but individual wording and rules remain subject to correction if review identifies issues.
 
 ### Explicitly not implemented
