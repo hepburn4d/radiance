@@ -1,0 +1,409 @@
+{
+  "setup": [
+    {
+      "id": "choose-luminary",
+      "type": "setup",
+      "title": "Choose your Luminary and Profession",
+      "summary": "Build your starting player area and deck.",
+      "pages": "14–15",
+      "purpose": "Choose your Luminary and Profession, then prepare your starting cards and skills.",
+      "steps": [
+        "Choose one Luminary and one Profession. Arrange their skill mats with the Luminary mat on the left.",
+        "Shuffle the 12 skill cubes and place one, ready side up, on each yellow unlocked icon. Choose one of the two skills in the leftmost column of your Luminary mat to unlock.",
+        "Find the six cards for your Luminary and six for your Profession. Flip them to their Basic sides, shuffle them together and place them as your deck.",
+        "Draw seven cards. Choose one to place in the Explore slot, ignoring its Light cost; keep the other six as your hand.",
+        "Choose a different Profession as your Hobby. Shuffle its six Basic cards into a stack and deal two cards beside it to form the Hobby market.",
+        "Choose one additional unused Profession. Place its six Basic cards in a stack to form your permanent Booster source deck."
+      ],
+      "note": "First-game suggestions: Courage / Wayfarer, Justice / Wayfarer, or Temperance / Scorchwright.",
+      "related": [
+        "skills",
+        "growth"
+      ],
+      "advice": true
+    },
+    {
+      "id": "corruption-growth",
+      "type": "setup",
+      "title": "Set Corruption and Growth",
+      "summary": "Prepare your two player mats.",
+      "pages": "16–17",
+      "purpose": "Place both mats to the right of your player area, showing their Normal sides.",
+      "steps": [
+        "On the Corruption mat, set Corruption to space 1, Distance to the leftmost space, Threat to space 0 and Resistance to space 0.",
+        "On the Growth mat, set Ability Growth and Character Growth to their leftmost spaces, and Light to space 20."
+      ],
+      "note": "Your starting Character Growth benefits provide 4 Light production per round, a hand size of 6 and a Rest value of 2.",
+      "related": [
+        "growth"
+      ]
+    },
+    {
+      "id": "enemies-shade",
+      "type": "setup",
+      "title": "Prepare enemies and Shade",
+      "summary": "Set up the enemy decks, Quest area, Treachery and Shade.",
+      "pages": "18–19",
+      "purpose": "Prepare the enemies you may encounter and choose the Shade that defines your loss limits and encounter.",
+      "steps": [
+        "Separate enemy cards into Dusk and Doom decks by their card backs. Shuffle each deck and place them face down, leaving space for discard piles.",
+        "Reveal cards from the Dusk deck until the Quest area contains at least 3 Darkness. Place each additional Fast enemy to the right; place each Slow enemy to the left.",
+        "Shuffle all Treachery cards into a face-down deck. Reveal the top card and place it face up as the active Treachery.",
+        "Choose a Shade, flip it to its text side and place it near the enemy deck."
+      ],
+      "note": "First-game suggestion: Greed or Pride. Read the chosen Shade: its card defines reveal rules and Corruption and completed-Treachery loss limits.",
+      "related": [
+        "treachery",
+        "shade"
+      ],
+      "advice": true
+    },
+    {
+      "id": "world",
+      "type": "setup",
+      "title": "Set up the world",
+      "summary": "Prepare Locations, Beacon and Shade Influence mats.",
+      "pages": "20",
+      "purpose": "Arrange the Location deck and the shared world components.",
+      "steps": [
+        "Set Farhome aside. Shuffle the other Location cards into a face-down deck to the left of your play area. If you chose Greed, follow the removal instructions on Greed's card before shuffling.",
+        "Place Farhome to the right of the Location deck. Put the New Location token on it, Ready side up.",
+        "Place the Beacon mat to the left and slightly below the Location deck, Ready side up.",
+        "Place the Shade Influence mat to the left of the Beacon mat. Put a cube on its top-left space.",
+        "Put XP, Progress, Wound, Threat, Path and Obstacle tokens in a general supply below the Location deck."
+      ],
+      "related": [
+        "travel",
+        "shade"
+      ]
+    },
+    {
+      "id": "difficulty",
+      "type": "setup",
+      "title": "Choose your difficulty",
+      "summary": "Set the challenge and starting Companion.",
+      "pages": "21, 70–71, 76",
+      "purpose": "Choose a difficulty setting and apply its starting benefits.",
+      "steps": [
+        "For your first game, choose Ember or Spark as recommended by the rulebook.",
+        "Ember: gain 6 XP during setup and choose a 3-strength Companion. Spark: gain 3 XP and choose a 2-strength Companion.",
+        "Both settings use the Normal sides of the track mats. Place your chosen Companion on the table with its Basic side face up."
+      ],
+      "note": "You may spend starting XP on Character Growth. See Growth and Companion for their rules.",
+      "related": [
+        "growth",
+        "companion"
+      ],
+      "advice": true
+    }
+  ],
+  "phases": [
+    {
+      "id": "staging",
+      "title": "Staging",
+      "summary": "Reveal the enemies you will face this round.",
+      "pages": "44–45",
+      "purpose": "Reveal enemies until the Quest area's Darkness meets or exceeds Threat.",
+      "steps": [
+        "Calculate Threat: take the value shown by your current Threat Track section and add Threat tokens on your current Location.",
+        "Reveal enemies until their combined Darkness equals or exceeds Threat.",
+        "If 5 or more Darkness are still needed, reveal from Doom. Otherwise, reveal from Dusk.",
+        "Place Fast enemies at the right/front of the Quest area and Slow enemies at the left/back. Continue until Threat is met or exceeded."
+      ],
+      "note": "Resolve applicable When Revealed effects.",
+      "related": [
+        "quest-area",
+        "effects",
+        "treachery"
+      ]
+    },
+    {
+      "id": "action-set",
+      "title": "Action Set",
+      "summary": "Choose the three cards that define your actions this round.",
+      "pages": "46–47",
+      "purpose": "Play one Action, one Attack and one Booster card, then pay their combined Light cost.",
+      "steps": [
+        "Play one Action card, one Attack card and one Booster card from your hand, each in its matching area.",
+        "Pay Light equal to the combined cost of those three cards.",
+        "Your existing Explore card is also part of the four-card Action Set, but you do not pay its Light cost again."
+      ],
+      "note": "The Booster's element determines your active element for skills and matching permanent Boosters. The chosen three cards must be affordable. The rulebook also lists immediate defeat if you cannot afford the three cheapest cards in your hand.",
+      "related": [
+        "skills",
+        "growth",
+        "defeat"
+      ]
+    },
+    {
+      "id": "engagement",
+      "title": "Engagement",
+      "summary": "Move enemies from the Quest area into your Player area.",
+      "pages": "48",
+      "purpose": "Engage enemies according to your current Light Track position.",
+      "steps": [
+        "Check the Engagement value associated with your current position on the Light track.",
+        "Move that number of rightmost enemies from the Quest area into your Player area, placing them to the left of enemies already there.",
+        "Resolve any additional icons shown in that Engagement section, such as revealing an enemy or taking wounds."
+      ],
+      "related": [
+        "quest-area",
+        "wounds"
+      ]
+    },
+    {
+      "id": "darkness",
+      "title": "Darkness",
+      "summary": "Generate Explore Points and allocate them to Darkness and Location exploration.",
+      "pages": "50–53",
+      "purpose": "Calculate Explore Points (EP), cover Quest-area Darkness and allocate remaining EP to the Location.",
+      "steps": [
+        "Calculate total EP from your Explore card, the Explore boost on your played Booster, matching permanent Booster values and other applicable effects.",
+        "Allocate EP to cover Quest-area Darkness. Any EP not spent covering Darkness is allocated to exploring the current Location. All EP must be allocated.",
+        "Each point of Quest-area Darkness not covered adds one Progress to the active Treachery.",
+        "Check whether the active Treachery has reached its Progress Value. If complete, resolve its completion procedure."
+      ],
+      "note": "If any EP was allocated to exploring, move to Explore, where it becomes Location Progress. If none was allocated to exploring, skip Explore and go straight to Attack.",
+      "related": [
+        "treachery",
+        "effects"
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "Explore",
+      "summary": "Add Progress to your Location and travel when it is fully explored.",
+      "pages": "54–60",
+      "purpose": "Place the EP allocated to the Location as Progress and resolve exploration.",
+      "steps": [
+        "Add each remaining EP as one Progress to the current Location.",
+        "The Location's Explore Value is its printed value plus the value from your current Resistance Track position.",
+        "If Progress is below the Explore Value, continue to Attack.",
+        "If Progress meets or exceeds the Explore Value, gain the Location's XP reward and travel immediately."
+      ],
+      "note": "Travel: choose a destination, resolve travel distance, arrive, then advance Shade Influence. Distance includes geographic distance, Path and Obstacle tokens, and Locations deferred while seeking a destination. Surplus Progress does not carry to the next Location. You cannot take card actions or use skills between exploring and travelling.",
+      "related": [
+        "travel",
+        "growth"
+      ]
+    },
+    {
+      "id": "attack",
+      "title": "Attack",
+      "summary": "Attack enemies in your Player area.",
+      "pages": "61–62",
+      "purpose": "Calculate Attack Points (AP) and allocate them across enemies.",
+      "steps": [
+        "Calculate AP from your Attack card, played Booster, matching permanent Boosters and other applicable effects.",
+        "Choose an enemy and decide how many AP to spend against it.",
+        "If the enemy's defence type matches your Attack card's type, subtract its defence from the AP assigned. The other attack type bypasses that defence.",
+        "Add wounds equal to unblocked AP. If wounds reach the enemy's HP, defeat it, gain its XP reward and resolve its When Defeated effect.",
+        "Repeat against other enemies while you have AP and wish to continue."
+      ],
+      "note": "Unspent AP does not carry over to the next round.",
+      "related": [
+        "wounds",
+        "growth"
+      ]
+    },
+    {
+      "id": "defend",
+      "title": "Defend",
+      "summary": "Resolve attacks from enemies remaining in your Player area.",
+      "pages": "63–64",
+      "purpose": "Resolve each enemy attack separately, in any order.",
+      "steps": [
+        "For each attack, you may discard cards from your hand and/or the top of your deck whose defence type matches the attack.",
+        "Reduce that attack by the total defence value of the cards discarded. Damage cannot be reduced below zero.",
+        "Take any remaining damage as wounds."
+      ],
+      "note": "Defence used against one attack does not carry over to another. If your wounds reach or exceed your Luminary's HP, you lose immediately.",
+      "related": [
+        "wounds",
+        "defeat"
+      ]
+    },
+    {
+      "id": "refresh",
+      "title": "Refresh",
+      "summary": "Prepare your player area and cards for the next round.",
+      "pages": "64–65",
+      "purpose": "Resolve the refresh steps in order.",
+      "steps": [
+        "Update the Location: if it has the New Location token, move the token to the top of the Location deck. Otherwise, add one Threat token to the Location.",
+        "Produce Light: increase Light by the highest Light production level unlocked on your Character Growth track.",
+        "Rest (optional): Physical Rest costs 3 XP and heals wounds equal to your highest unlocked Rest level. Photonic Rest discards any number of Beacons; each heals 2 wounds and adds one Obstacle to the Location. You may use either, both or neither.",
+        "Discard your Action, Booster and Explore cards. Move your Attack card into the Explore slot for next round. You may then discard additional cards from your hand.",
+        "Draw until you reach your current hand size. If you need to reshuffle an empty deck, advance one space on the Corruption Track as described in the deck rules.",
+        "Ready your Companion if it is exhausted."
+      ],
+      "note": "Then begin Staging again unless you have won or lost, or must proceed to the Shade encounter.",
+      "related": [
+        "growth",
+        "companion",
+        "deck",
+        "shade"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "growth",
+      "title": "Growth and XP",
+      "pages": "23–25",
+      "summary": "Spend XP to improve Ability Growth or Character Growth.",
+      "body": [
+        "Spend XP to advance one space to the right on either Growth track. Pay that space's XP cost, move the cube and gain the benefits printed on the new space.",
+        "Ability Growth unlocks skills, recruits cards from the Hobby market and upgrades Basic cards in hand.",
+        "Character Growth improves hand size, Light production, Physical Rest and access to permanent Boosters.",
+        "Growth can happen at almost any time during a round, except while resolving an effect, applying AP to enemies during Attack, or resolving enemy attacks during Defend."
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Effects and timing",
+      "pages": "26–31",
+      "summary": "Understand passive, optional, response and eager effects.",
+      "body": [
+        "Effects change the game state. They appear on player cards and skills, enemies, Locations and Treacheries.",
+        "Passive effects are ongoing and mandatory when their conditions are met. Once-per-round effects are normally optional unless marked mandatory. Unrestricted effects may be resolved as often as their conditions allow, subject to their text.",
+        "Response effects are triggered by an event, often signalled by “when”, “whenever” or “after”. Eager effects can be resolved despite certain normal restrictions; follow their conditions.",
+        "Follow phase restrictions. Finish one effect before starting another. “When” effects and relevant passive effects can interrupt immediately; “after” effects wait until the triggering effect is complete. If an effect says “then”, fully resolve the preceding part first.",
+        "Resolve as much of an effect as possible, skipping parts you cannot resolve. If a card has multiple effects, choose their order while respecting each effect's timing."
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "pages": "34–35",
+      "summary": "Skills normally need to be unlocked, ready and active.",
+      "body": [
+        "Unlocked: its cube has been moved to reveal the unlocked icon. Ready: its cube shows its element, not the exhausted face. Active: its cube's element matches the element on the Booster card played this round.",
+        "If a skill is inactive, you may exhaust it to make it active for the rest of the round. This is the exception that allows an exhausted skill to be used.",
+        "A once-per-round skill can also be used a second time in a round by exhausting it."
+      ]
+    },
+    {
+      "id": "traits",
+      "title": "Traits",
+      "pages": "32",
+      "summary": "Traits are keywords and icons that other effects may refer to.",
+      "body": [
+        "Traits are bold, italicised words or icons on player cards, enemies and Locations. Traits have no effect by themselves; other effects may refer to them.",
+        "“In your action set” means traits on any of the four cards in your Action Set. “In play” includes cards in your Action Set and cards attached to enemies or Locations.",
+        "Added or removed traits last until the end of the current round."
+      ]
+    },
+    {
+      "id": "echo",
+      "title": "Echo",
+      "pages": "33",
+      "summary": "Your Echo is the card currently on top of your discard pile.",
+      "body": [
+        "If your discard pile is empty, you have no Echo.",
+        "When an effect begins resolving, your Echo is treated as a snapshot and does not change until that effect is fully resolved. The exception is when an effect uses “then”: your Echo updates before the text after “then” resolves."
+      ]
+    },
+    {
+      "id": "attachments",
+      "title": "Attached cards",
+      "pages": "36",
+      "summary": "Attachments remain with their enemy or Location until it leaves play or is explored.",
+      "body": [
+        "To attach a card, place it from your hand underneath an enemy or Location, with its text box visible.",
+        "Attachments move with an enemy between the Quest and Player areas.",
+        "When an attached enemy leaves play or an attached Location is explored, discard its attached cards to your discard pile. Traits on attached cards count as “in play”, but not as part of your Action Set."
+      ]
+    },
+    {
+      "id": "wounds",
+      "title": "Wounds, attacks and healing",
+      "pages": "36–37",
+      "summary": "Distinguish enemy attacks from direct damage.",
+      "body": [
+        "Enemy attacks are resolved during Defend, one at a time. Matching defence cards from hand and/or the top of your deck can reduce each attack.",
+        "An immediate enemy attack interrupts the normal round sequence and is defended normally. That enemy still attacks again during the normal Defend phase if it remains in your Player area.",
+        "Taking or dealing yourself wounds is direct damage, not an enemy attack, and cannot be defended. Wounds dealt directly to an enemy are also direct damage: enemy defence does not reduce them, and they are not combined with AP during Attack.",
+        "Heal removes wounds from your Luminary; healing effects cannot heal enemies."
+      ]
+    },
+    {
+      "id": "deck",
+      "title": "Empty deck and reshuffling",
+      "pages": "37",
+      "summary": "Advance Corruption when you reshuffle to draw.",
+      "body": [
+        "When your deck is empty and you need to draw more cards—during Refresh or because an effect instructs you to draw—shuffle your discard pile and return it to the deck space.",
+        "Before doing so, advance one space on the Corruption track."
+      ]
+    },
+    {
+      "id": "treachery",
+      "title": "Treachery completion",
+      "pages": "30, 52–53",
+      "summary": "Resolve a Treachery when its Progress Value is reached.",
+      "body": [
+        "Check whether the Shade's completed-Treachery limit has been reached. If so, you lose immediately.",
+        "Otherwise, resolve the Treachery's When Completed effect. Remove Progress equal to its Progress Value.",
+        "Draw a new Treachery and place it over the completed one so completed legacy effects remain visible and active. Transfer any surplus Progress to the new active Treachery.",
+        "The active Treachery's legacy effect does not apply until that Treachery is completed."
+      ]
+    },
+    {
+      "id": "shade",
+      "title": "Shade encounter and victory",
+      "pages": "42, 66–69",
+      "summary": "The Shade card defines the encounter; victory requires three conditions.",
+      "body": [
+        "The Shade card defines its reveal rules, Final Locations, special conditions and loss limits. The default reveal timing is at the end of the next Staging after travelling to a Final Location, unless the Shade card says otherwise.",
+        "To win, defeat the Shade, explore the Final Location and survive to the end of the round after both conditions are complete. They do not need to happen in the same turn or in a particular order.",
+        "The Final Location is not left after it is explored. It is rotated 90 degrees to show it is exhausted. No XP is gained for exploring it. Follow its continuing effects and the Shade card's rules."
+      ]
+    },
+    {
+      "id": "companion",
+      "title": "Companion",
+      "pages": "76–77",
+      "summary": "Your Companion can help Explore, Attack, Defend or use its ability.",
+      "body": [
+        "Place the Companion with its Basic side face up during setup. Exhaust it to add its Explore value to your Explore card during Action Set; make a separate attack against one enemy in your Player area during Attack; defend one enemy attack as its sole target during Defend; or use its exhaust ability once per round.",
+        "Your Companion readies during Refresh. Its passive ability remains active while exhausted. Its destroy ability can be used while exhausted.",
+        "If its flip condition is met, flip it to its Advanced side permanently. If it was exhausted when it flips, it remains exhausted."
+      ]
+    },
+    {
+      "id": "quest-area",
+      "title": "Quest and Player areas",
+      "pages": "44–48",
+      "summary": "Enemy placement determines which enemies engage and attack.",
+      "body": [
+        "The Quest area holds revealed enemies that have not yet engaged. Fast enemies are placed to the right/front and Slow enemies to the left/back.",
+        "During Engagement, move the required number of rightmost enemies into the Player area. Attachments move with their enemy.",
+        "Enemies in the Player area are the targets for Attack and the source of attacks during Defend."
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Exploration and travel",
+      "pages": "54–60",
+      "summary": "A fully explored Location triggers XP gain and immediate travel.",
+      "body": [
+        "A Location is fully explored when its Progress reaches or exceeds its Explore Value, which includes the current Resistance Track value.",
+        "Gain its XP reward and travel immediately. Choose a destination, resolve distance, arrive and advance Shade Influence.",
+        "Travel distance includes coordinate differences, Obstacle tokens, Path tokens and Locations deferred while choosing a destination. Arrival may resolve tokens, Paths, Beacons, deferred Locations and Shade Influence."
+      ]
+    },
+    {
+      "id": "defeat",
+      "title": "Immediate defeat",
+      "pages": "42",
+      "summary": "Four conditions cause immediate defeat.",
+      "body": [
+        "Your Luminary has wounds equal to or greater than its HP.",
+        "You reach the Corruption limit on your Shade card.",
+        "You reach the completed-Treachery limit on your Shade card.",
+        "You cannot afford the Light cost of the three cheapest cards in your hand when playing the Action Set."
+      ]
+    }
+  ]
+}
