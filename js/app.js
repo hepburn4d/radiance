@@ -22,7 +22,8 @@ function header(title, back="#/", label="Home", kicker="") {
   return '<header class="page-header"><div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
 }
 function row(href,title,desc,meta="") {
-  return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small>'+esc(meta)+'</small>':'')+'<span aria-hidden="true">›</span></span></a>';
+  const numberClass = /^\\d+$/.test(String(meta)) ? " row-number" : "";
+  return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small class="'+numberClass.trim()+'">'+esc(meta)+'</small>':'')+'</span></a>';
 }
 function home() {
   setNav("home");
@@ -56,7 +57,7 @@ function detail(entry, kind) {
   html += '<article class="detail-card"><p class="purpose">'+esc(entry.purpose)+'</p><ol class="step-list">'+entry.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>';
   if(entry.note) html += '<aside class="note '+(entry.advice?"advice":"")+'"><strong>'+(entry.advice?"First-game suggestion":"Remember")+'</strong><p>'+esc(entry.note)+'</p></aside>';
   html += '<div class="related-block"><span class="section-label">RELATED RULES</span><div class="related-links">'+(entry.related||[]).map(id=>{const t=findEntry(id);return t?link("#/topic/"+id,t.title):""}).join("")+'</div></div>'+pageRef(entry.pages)+'</article>';
-  html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,"← "+previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title,"sequence-link next"):'<span></span>')+'</div>';
+  html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title,"sequence-link next"):'<span></span>')+'</div>';
   appRoot.innerHTML=html+'<div class="bottom-context">'+link(isSetup?"#/setup":"#/phases",isSetup?"All setup steps":"All round phases","context-link")+"</div>";
 }
 function rules() {
