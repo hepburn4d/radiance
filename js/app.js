@@ -1,5 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
+const BUILD_NUMBER = "002";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -109,6 +110,7 @@ async function start() {
     if(!response.ok) throw new Error("Content unavailable");
     content=await response.json();
     render();
+    document.documentElement.style.setProperty("--build-number", '"Build ' + BUILD_NUMBER + '"');
     window.addEventListener("hashchange",render);
     if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("service-worker.js").catch(()=>{});
