@@ -122,15 +122,14 @@ The Booster's element determines your active element for skills and matching per
 **Source:** Rulebook p.48.
 
 ### 4 — Darkness
-**Purpose:** Generate Explore Points and decide how much to spend thwarting enemy Darkness.
+**Purpose:** Generate Explore Points (EP) and allocate them between covering enemy Darkness and exploring the current Location.
 
-1. Add the Explore value on your Explore card, the Explore boost on your played Booster, matching permanent Booster values and any other applicable effects.
-2. Allocate any amount of your EP (up to the total Darkness in the Quest area) to cover that Darkness.
+1. Calculate total EP from your Explore card, the Explore boost on your played Booster, matching permanent Booster values and any other applicable effects.
+2. Allocate up to the total Darkness in the Quest area to cover it. Any EP not spent covering Darkness is allocated to exploring the current Location. All EP must be allocated.
 3. Each point of Quest-area Darkness not covered adds one Progress to the active Treachery.
-4. Spend all remaining EP on exploring the current Location.
-5. Check whether the active Treachery has reached its Progress Value. If complete, resolve its completion procedure.
+4. Once all EP has been allocated, check whether the active Treachery has reached its Progress Value. If complete, resolve its completion procedure.
 
-**Remember:** If you spend no EP exploring the Location, skip the Explore phase and go straight to Attack.
+**Then:** If any EP was allocated to exploring, move to the Explore phase, where that EP becomes Progress on the Location. If none was allocated to exploring, skip Explore and go straight to Attack.
 
 **Source:** Rulebook pp.50–53.
 
