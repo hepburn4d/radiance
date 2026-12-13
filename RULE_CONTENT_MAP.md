@@ -96,3 +96,54 @@ The example's Staging sequence uses Dusk enemies for its particular low remainin
 | Worked example links | Source mapped through the travel example |
 | Player-facing concise copy | Not started |
 | App implementation | Not started; requires content and UX approval |
+
+
+## Completed validation: difficulty, Companions and Shade encounter
+
+The following sections were checked directly against the rulebook pages noted. This closes the specific validation gaps identified in the first pass.
+
+### Pre-configured difficulty
+
+The six settings are listed easiest to hardest on pp.70–72. For the first-game guide, present Ember and Spark as recommendations from p.21, while keeping the other settings available in the reference.
+
+| Setting | Rating | Setup changes | Rulebook page |
+|---|---:|---|---:|
+| Ember | 5 | Both track mats Normal; 3-strength Companion; gain 6 XP at setup. | pp.70–71 |
+| Spark | 7 | Both track mats Normal; 2-strength Companion; gain 3 XP at setup. | p.71 |
+| Flame | 9 | Both track mats Normal; 1-strength Companion. | p.71 |
+| Blaze | 10 | Both track mats Normal; no Companion. | p.71 |
+| Radiant | 13 | Both track mats Hard; Shade Influence mat Hard; no Companion. | p.72 |
+| High Radiance | 16 | Both track mats Hard; Shade Influence mat Hard; advance Corruption 1, Threat 1 and Resistance 5; no Companion. | p.72 |
+
+The rulebook's p.13 calls Blaze the standard difficulty for the standard setup description, while p.21 recommends Ember or Spark for a first game. The guide should make this distinction explicit rather than implying Blaze is the first-game recommendation.
+
+Custom difficulty is described on pp.73–75, starting from rating 10 and adjusting for selected options. It is not required for the initial guided first game and can be a separate reference item later. Note that playing with a Shadow requires a custom difficulty setting (p.70).
+
+### Companion rules relevant to setup and the round guide
+
+- During setup, place the chosen Companion basic side face up (p.76).
+- Exhaust a ready Companion by rotating it 90 degrees right. It can be exhausted for one of the uses described on pp.76–77: add its Explore value to the Explore card during Action Set; make its own separate attack against one Player-area enemy during Attack; defend one enemy attack as the sole target during Defend; or use its exhaust ability if it has one.
+- Companion attack points are not combined with the Luminary's attack points. A Companion defending an attack takes any damage remaining after its matching defence; reaching its HP defeats and removes it.
+- Companion exhaust abilities can be used once per round. A Companion readies during Refresh. Passive abilities remain active while it is in play even when exhausted; destroy abilities can be used while exhausted. A Companion's flip condition moves it to its advanced side permanently, and it stays exhausted if it was exhausted when flipped (p.77).
+
+### Shade encounter and victory
+
+- The Shade card's reverse side identifies final locations, special reveal rules, victory conditions and corruption / completed-Treachery loss limits (p.66).
+- By default, the Shade is revealed at the end of the next Staging Phase after travelling to a final location, unless its card specifies otherwise. In the reveal round, resolve the Shade Influence modifier before completing Staging (p.67).
+- After the Shade Influence modifier and Staging, the Shade enters play as an enemy. To win, the player must defeat the Shade, explore the Final Location, and survive to the end of the round after both conditions have been completed (pp.67–68). The Shade and Final Location conditions do not have to be completed in the same turn or in a specific order.
+- The Final Location is not left after being explored. Rotate it 90 degrees to exhaust it; no XP is gained. It can continue to receive progress, can become unexhausted if its required Explore Value rises above current progress, and its effects remain active while exhausted. It can continue to accumulate Threat tokens (p.69).
+
+### Updated validation status
+
+| Content area | Status |
+|---|---|
+| Setup sequence and first-game recommendations | Source mapped |
+| Pre-configured difficulty settings | Validated against pp.70–72 |
+| Companion setup and round uses | Validated against pp.76–77 |
+| Eight-phase round structure | Source mapped |
+| Phase summaries and page references | Source mapped |
+| Cross-cutting rules index | Initial mapping; detailed extraction remains |
+| Shade reveal, victory and Final Location | Validated against pp.66–69 |
+| Worked example links | Source mapped through the travel example |
+| Player-facing concise copy | Not started |
+| App implementation | Not started; requires content and UX approval |
