@@ -426,6 +426,19 @@
         "You cannot afford the Light cost of the three cheapest cards in your hand when playing the Action Set."
       ],
       "type": "topic"
+    },
+    {
+      "id": "difficulty",
+      "type": "topic",
+      "title": "Difficulty settings",
+      "pages": "70–75",
+      "summary": "Six standard difficulties and custom difficulty options.",
+      "body": [
+        "The six standard difficulties are Ember (rating 5), Spark (7), Flame (9), Blaze (10), Radiant (13) and High Radiance (16).",
+        "Ember: Normal track mats, a 3-strength Companion and 6 starting XP. Spark: Normal track mats, a 2-strength Companion and 3 starting XP. Flame: Normal track mats and a 1-strength Companion. Blaze: Normal track mats and no Companion.",
+        "Radiant: both track mats and Shade Influence use their Hard sides; no Companion. High Radiance: both track mats and Shade Influence use their Hard sides; no Companion; advance Corruption 1, Threat 1 and Resistance 5 during setup.",
+        "Custom difficulty starts at rating 10 and is modified by selected options. Shadow requires custom difficulty. The rulebook recommends Ember or Spark for a first game; Blaze is described as the standard difficulty, which is a separate statement from the first-game recommendation."
+      ]
     }
   ]
 }
