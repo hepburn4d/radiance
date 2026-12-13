@@ -1,6 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "004";
+const BUILD_NUMBER = "005";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -26,7 +26,7 @@ function row(href,title,desc,meta="") {
 }
 function home() {
   setNav("home");
-  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span><b aria-hidden="true">→</b></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
+  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span></a></section><section class="home-quick"><div class="section-label">QUICK ACCESS</div>'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
 }
 function setupIndex() {
   setNav("guide");
@@ -56,7 +56,7 @@ function detail(entry, kind) {
   html += '<article class="detail-card"><p class="purpose">'+esc(entry.purpose)+'</p><ol class="step-list">'+entry.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>';
   if(entry.note) html += '<aside class="note '+(entry.advice?"advice":"")+'"><strong>'+(entry.advice?"First-game suggestion":"Remember")+'</strong><p>'+esc(entry.note)+'</p></aside>';
   html += '<div class="related-block"><span class="section-label">RELATED RULES</span><div class="related-links">'+(entry.related||[]).map(id=>{const t=findEntry(id);return t?link("#/topic/"+id,t.title):""}).join("")+'</div></div>'+pageRef(entry.pages)+'</article>';
-  html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,"← "+previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title+" →","sequence-link next"):'<span></span>')+'</div>';
+  html += '<div class="sequence-nav">'+(previous?link("#/"+(previous.type==="setup"?"setup/":"phase/")+previous.id,"← "+previous.title,"sequence-link"):'<span></span>')+(next?link("#/"+(next.type==="setup"?"setup/":"phase/")+next.id,next.title,"sequence-link next"):'<span></span>')+'</div>';
   appRoot.innerHTML=html+'<div class="bottom-context">'+link(isSetup?"#/setup":"#/phases",isSetup?"All setup steps":"All round phases","context-link")+"</div>";
 }
 function rules() {
