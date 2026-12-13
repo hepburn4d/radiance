@@ -1,6 +1,6 @@
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "005";
+const BUILD_NUMBER = "006";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -22,7 +22,7 @@ function header(title, back="#/", label="Home", kicker="") {
   return '<header class="page-header"><div class="page-kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1></header>';
 }
 function row(href,title,desc,meta="") {
-  const numberClass = /^\\d+$/.test(String(meta)) ? " row-number" : "";
+  const numberClass = /^\d+$/.test(String(meta)) ? " row-number" : "";
   return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small class="'+numberClass.trim()+'">'+esc(meta)+'</small>':'')+'</span></a>';
 }
 function home() {
