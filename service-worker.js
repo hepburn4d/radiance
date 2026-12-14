@@ -1,9 +1,10 @@
-const CACHE_NAME = "radiance-companion-v7";
+const CACHE_NAME = "radiance-companion-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./css/app.css",
   "./js/app.js",
+  "./js/game-state.js",
   "./data/content.json",
   "./manifest.webmanifest",
   "./assets/icons/app-icon.svg"
