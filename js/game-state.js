@@ -1,4 +1,4 @@
-export const PHASES = ["Staging","Action Set","Engagement","Darkness / Explore","Travel","Attack","Defend","Refresh"];
+export const PHASES = ["Staging","Action Set","Engagement","Darkness","Explore","Attack","Defend","Refresh"];
 
 export function createInitialGameState(now = new Date().toISOString()) {
   return {
