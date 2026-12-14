@@ -1,6 +1,9 @@
+import { PHASES, createInitialGameState, applyGameChange, undoGameChange, loadActiveGame, saveActiveGame, deleteActiveGame } from "./game-state.js";
 const appRoot = document.getElementById("app");
 const nav = document.getElementById("bottom-nav");
-const BUILD_NUMBER = "007";
+const BUILD_NUMBER = "008";
+let gameState = null;
+let storageError = "";
 let content = null;
 let lastRoute = "#/rules";
 
@@ -13,7 +16,10 @@ const pageRef = pages => '<span class="source-ref">Rulebook · pp. '+esc(pages)+
 
 function setNav(active) {
   nav.innerHTML = [
-    ["home","Home","#/"],
+    ["game","Game","#/"],
+    ["player","Player","#/player"],
+    ["world","World","#/world"],
+    ["enemies","Enemies","#/enemies"],
     ["guide","Guide","#/guide"],
     ["rules","Rules","#/rules"]
   ].map(([id,label,url]) => '<a href="'+url+'" class="nav-item '+(active===id?"active":"")+'" '+(active===id?'aria-current="page"':'')+'><span>'+label+'</span></a>').join("");
@@ -26,8 +32,56 @@ function row(href,title,desc,meta="") {
   return '<a class="list-row" href="'+esc(href)+'"><span class="row-copy"><strong>'+esc(title)+'</strong><small>'+esc(desc||"")+'</small></span><span class="row-end">'+(meta?'<small class="'+numberClass.trim()+'">'+esc(meta)+'</small>':'')+'</span></a>';
 }
 function home() {
-  setNav("home");
-  appRoot.innerHTML = '<section class="home-screen"><div class="brand-hero"><div class="hero-art" role="img" aria-label="Radiance-inspired gold light over a deep violet field"></div><div class="hero-copy"><div class="eyebrow">SOLO GAME COMPANION</div><div class="brand-title">RADIANCE</div></div></div><section class="home-primary"><a class="primary-action" href="#/guide"><span><strong>Your First Game</strong><small>Setup and your first round, step by step</small></span></a></section><section class="home-quick">'+row("#/setup","Game setup","Five setup steps") + row("#/phases","Eight round phases","Jump straight to any phase") + row("#/search","Search rules","Find a rule or game term")+'</section></section>';
+  setNav("game");
+  if (!gameState) {
+    appRoot.innerHTML = header("Game", "#/", "Game", "ACTIVE SESSION")+
+      '<div class="detail-card"><p class="purpose">Your Radiance game will live here.</p><p class="muted-copy">Create a session to start tracking a game. No setup values or resources are assumed at this stage.</p><button class="primary-action action-button" data-action="new-game">Start a new game</button></div>'+
+      (storageError?'<p class="error-copy">'+esc(storageError)+'</p>':'')+
+      '<section class="content-section"><div class="section-heading"><h2>Reference</h2></div>'+row("#/guide","Your First Game","Setup and round guidance")+row("#/rules","Rules","Search the rule reference")+'</section>';
+    return;
+  }
+  const phase=PHASES[gameState.phaseIndex];
+  appRoot.innerHTML = header("Active Game", "#/", "Game", "ROUND "+gameState.round)+
+    '<section class="detail-card game-status"><div class="section-label">CURRENT PHASE</div><h2>'+esc(phase)+'</h2><p class="muted-copy">Your phase is saved independently of the screen you are viewing.</p><div class="phase-actions"><button class="action-button" data-action="previous-phase" '+(gameState.phaseIndex===0&&gameState.round===1?'disabled':'')+'>Previous</button><button class="action-button primary-action" data-action="next-phase">Complete phase</button></div></section>'+
+    '<section class="content-section"><div class="section-heading"><h2>Game areas</h2></div>'+row("#/player","Player","Player state and resources") + row("#/world","World","Location and shared tracks") + row("#/enemies","Enemies","Enemy areas and status")+'</section>'+
+    '<section class="content-section"><div class="section-heading"><h2>Session</h2><span>'+gameState.history.length+' / 50 undoable changes</span></div><button class="action-button" data-action="undo" '+(!gameState.history.length?'disabled':'')+'>Undo: '+esc(gameState.history.at(-1)?.label || "No changes")+'</button><button class="action-button secondary-action" data-action="new-game">Start a different game…</button></section>'+
+    (storageError?'<p class="error-copy">'+esc(storageError)+'</p>':'');
+}
+function placeholderScreen(title, description, active) {
+  setNav(active);
+  const session=gameState?'<p class="muted-copy">Saved session · Round '+gameState.round+' · '+esc(PHASES[gameState.phaseIndex])+'</p>':'<p class="muted-copy">No active game. Start one from Game.</p>';
+  appRoot.innerHTML=header(title,"#/","Game","GAME TRACKER")+
+    '<article class="detail-card"><p class="purpose">'+esc(description)+'</p>'+session+'<p class="muted-copy">This area is a Stage 1 foundation. Its game-specific controls will be added in later stages.</p>'+link("#/","Return to Game","context-link")+'</article>';
+}
+async function handleGameAction(action) {
+  if(action==="new-game") {
+    if(gameState && !confirm("Replace the current active game? This cannot be undone.")) return;
+    try {
+      const fresh=createInitialGameState();
+      await saveActiveGame(fresh);
+      gameState=fresh; storageError=""; render();
+    } catch(e) { storageError=e.message; render(); }
+    return;
+  }
+  if(!gameState) return;
+  let next=gameState;
+  if(action==="undo") next=undoGameChange(gameState);
+  if(action==="next-phase") {
+    next=applyGameChange(gameState,{label:"Complete "+PHASES[gameState.phaseIndex],apply(state){
+      if(state.phaseIndex===PHASES.length-1){state.phaseIndex=0;state.round+=1;}
+      else state.phaseIndex+=1;
+    }});
+  }
+  if(action==="previous-phase") {
+    next=applyGameChange(gameState,{label:"Return to previous phase",apply(state){
+      if(state.phaseIndex===0 && state.round>1){state.round-=1;state.phaseIndex=PHASES.length-1;}
+      else state.phaseIndex=Math.max(0,state.phaseIndex-1);
+    }});
+  }
+  if(next!==gameState) {
+    try { await saveActiveGame(next); gameState=next; storageError=""; render(); }
+    catch(e) { storageError=e.message; render(); }
+  }
 }
 function setupIndex() {
   setNav("guide");
@@ -99,6 +153,9 @@ function render() {
   const r=route();
   if(r==="#/"||r==="#"){home();return;}
   if(r==="#/guide"){guide();return;}
+  if(r==="#/player"){placeholderScreen("Player","Player resources and character state.", "player");return;}
+  if(r==="#/world"){placeholderScreen("World","Location, Progress, Threat and shared world state.", "world");return;}
+  if(r==="#/enemies"){placeholderScreen("Enemies","Enemies in the Quest and Player areas.", "enemies");return;}
   if(r==="#/setup"){setupIndex();return;}
   if(r==="#/phases"){phasesIndex();return;}
   if(r==="#/rules"){rules();return;}
@@ -116,11 +173,14 @@ function render() {
   setNav("");
   appRoot.innerHTML=header("Page not found","#/","Home","REFERENCE")+'<div class="empty-state"><p>That reference could not be found.</p>'+link("#/rules","Browse rules")+'</div>';
 }
+appRoot.addEventListener("click", e => { const button=e.target.closest("[data-action]"); if(button && !button.disabled) handleGameAction(button.dataset.action); });
+
 async function start() {
   try {
     const response=await fetch("data/content.json");
     if(!response.ok) throw new Error("Content unavailable");
     content=await response.json();
+    try { gameState=await loadActiveGame(); } catch(e) { storageError=e.message; }
     render();
     document.documentElement.style.setProperty("--build-number", '"Build ' + BUILD_NUMBER + '"');
     window.addEventListener("hashchange",render);
