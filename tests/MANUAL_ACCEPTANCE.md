@@ -9,6 +9,15 @@
 - [ ] All rule pages show their printed rulebook page references.
 - [ ] Recommendations are visually distinguished from mandatory rules.
 
+## Game tracker
+- [ ] Home shows the restored Radiance hero and the original quick-reference links.
+- [ ] Game tracker opens from Home and starts a new session.
+- [ ] Complete phase advances through all eight phases and increments the round after Refresh.
+- [ ] Previous phase reverses phase progression correctly.
+- [ ] Undo restores the previous phase and remains disabled when there is no history.
+- [ ] A saved game resumes after reload; if IndexedDB is unavailable, local browser storage is used where permitted.
+- [ ] Player, World and Enemies are not presented as active navigation destinations until their controls exist.
+
 ## Search
 - [ ] Exact title search works.
 - [ ] Partial phrase search works.

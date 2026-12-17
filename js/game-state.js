@@ -1,3 +1,7 @@
+function cloneState(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
 export const PHASES = ["Staging","Action Set","Engagement","Darkness","Explore","Attack","Defend","Refresh"];
 
 export function createInitialGameState(now = new Date().toISOString()) {
@@ -17,8 +21,8 @@ export function createInitialGameState(now = new Date().toISOString()) {
 }
 
 export function applyGameChange(state, change, now = new Date().toISOString()) {
-  const next = structuredClone(state);
-  const previous = structuredClone(state);
+  const next = cloneState(state);
+  const previous = cloneState(state);
   delete previous.history;
   next.history = [...(state.history || []), {
     label: change.label,
@@ -43,49 +47,88 @@ export function undoGameChange(state, now = new Date().toISOString()) {
 
 const DB_NAME = "radiance-companion";
 const STORE = "sessions";
+const FALLBACK_KEY = "radiance-companion-active-game";
+
+function readFallback() {
+  try {
+    const raw = globalThis.localStorage?.getItem(FALLBACK_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeFallback(state) {
+  try {
+    if (!globalThis.localStorage) throw new Error("Browser storage is unavailable.");
+    globalThis.localStorage.setItem(FALLBACK_KEY, JSON.stringify(state));
+  } catch {
+    throw new Error("This browser could not save your game. Check Safari website data settings and try again.");
+  }
+}
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
-    if (!("indexedDB" in globalThis)) {
-      reject(new Error("This browser does not support local game saving."));
+    if (!globalThis.indexedDB) {
+      reject(new Error("IndexedDB is unavailable."));
       return;
     }
-    const request = indexedDB.open(DB_NAME, 1);
+    let request;
+    try { request = globalThis.indexedDB.open(DB_NAME, 1); }
+    catch (error) { reject(error); return; }
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open game storage."));
+    request.onblocked = () => reject(new Error("Game storage is busy in another tab."));
   });
 }
 
 export async function loadActiveGame() {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(STORE, "readonly").objectStore(STORE).get("active");
-    request.onsuccess = () => { db.close(); resolve(request.result || null); };
-    request.onerror = () => { db.close(); reject(request.error || new Error("Could not load the saved game.")); };
-  });
+  try {
+    const db = await openDatabase();
+    const result = await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const request = tx.objectStore(STORE).get("active");
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error || new Error("Could not load the saved game."));
+      tx.oncomplete = () => db.close();
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Could not read game storage.")); };
+    });
+    return result || readFallback();
+  } catch {
+    return readFallback();
+  }
 }
 
 export async function saveActiveGame(state) {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put(state);
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { db.close(); reject(tx.error || new Error("Could not save the game.")); };
-    tx.onabort = () => { db.close(); reject(tx.error || new Error("Game save was interrupted.")); };
-  });
+  try {
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(state);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Could not save the game.")); };
+      tx.onabort = () => { db.close(); reject(tx.error || new Error("Game save was interrupted.")); };
+    });
+    try { globalThis.localStorage?.removeItem(FALLBACK_KEY); } catch {}
+  } catch {
+    writeFallback(state);
+  }
 }
 
 export async function deleteActiveGame() {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).delete("active");
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { db.close(); reject(tx.error || new Error("Could not clear the saved game.")); };
-  });
+  try {
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete("active");
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Could not clear the saved game.")); };
+      tx.onabort = () => { db.close(); reject(tx.error || new Error("Could not clear the saved game.")); };
+    });
+  } catch {}
+  try { globalThis.localStorage?.removeItem(FALLBACK_KEY); } catch {}
 }
