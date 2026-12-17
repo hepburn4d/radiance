@@ -12,3 +12,10 @@ button.primary-action{width:100%;border:0;text-align:left;cursor:pointer;font:70
 .bottom-nav{justify-content:space-around;padding-left:4px;padding-right:4px}
 .nav-item{min-width:0;padding:0 3px;font-size:11px}
 @media(max-width:390px){.nav-item{font-size:10px;letter-spacing:-.02em}}
+
+/* Restored home screen and compact tracker entry */
+.home-tracker{margin:0 0 24px;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.38)}
+.home-tracker .section-label{margin-bottom:5px}
+.home-tracker .muted-copy{margin:5px 0 11px}
+.home-tracker .context-link{width:100%;background:rgba(75,56,100,.08)}
+.home-screen .home-primary{margin-bottom:20px}
