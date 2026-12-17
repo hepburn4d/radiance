@@ -34,7 +34,7 @@ self.addEventListener("fetch", event => {
     try {
       const response = await fetch(request);
       if (response && response.ok) {
-        event.waitUntil(cache.put(request, response.clone()));
+        cache.put(request, response.clone()).catch(() => {});
       }
       return response;
     } catch {
