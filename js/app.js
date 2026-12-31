@@ -82,7 +82,7 @@ async function migrateLegacyActive() {
     luminary: legacy.player && legacy.player.luminary || "",
     profession: legacy.player && legacy.player.profession || "",
     shade: legacy.world && legacy.world.shade || "",
-    difficulty: legacy.difficulty || "Ember",
+    difficulty: legacy.difficulty || "",
     customRating: null, companion: "", outcome: "",
     rounds: Math.max(0, round - 1),
     notes: "Migrated from the previous phase tracker at Round " + round + " — " + phase +
@@ -432,7 +432,7 @@ async function handleSubmit(event) {
   const ratingInput = data.get("customRating");
   const fields = {
     startedAt: data.get("startedAt") || previous.startedAt || today(),
-    finishedAt: data.get("finishedAt") || data.get("startedAt") || previous.finishedAt || today(),
+    finishedAt: (mode === "new" || mode === "edit-active") ? null : (data.get("finishedAt") || data.get("startedAt") || previous.finishedAt || today()),
     luminary: data.get("luminary") || previous.luminary || "",
     profession: data.get("profession") || previous.profession || "",
     shade: data.get("shade") || previous.shade || "",

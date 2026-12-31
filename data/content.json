@@ -94,7 +94,7 @@
         "growth",
         "companion"
       ],
-      "advice": true
+      "advice": false
     }
   ],
   "phases": [
