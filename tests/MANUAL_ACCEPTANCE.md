@@ -1,39 +1,65 @@
-# Manual Acceptance Checklist
+# Manual acceptance — Radiance Game Companion
 
-## Navigation and content
-- [ ] Home loads and its three quick links work.
-- [ ] Bottom navigation works from every screen.
-- [ ] Guide shows all five setup steps and all eight phases in the correct order.
-- [ ] Previous/Next works from the first setup step through Refresh.
-- [ ] Related topic links open the correct reference and browser Back returns to the originating screen.
-- [ ] All rule pages show their printed rulebook page references.
-- [ ] Recommendations are visually distinguished from mandatory rules.
+## Home and navigation
+- [ ] Home presents exactly three destinations: Getting Started, Campaign and Rules.
+- [ ] Bottom navigation works from all three destinations and from detail/form views.
+- [ ] An active journey can be resumed from Home.
+- [ ] The app remains usable at iPhone portrait widths with no horizontal overflow.
 
-## Search
-- [ ] Exact title search works.
-- [ ] Partial phrase search works.
-- [ ] Search matches topic body text.
-- [ ] Empty query and no-result states are useful.
-- [ ] Selecting a result opens the canonical reference.
+## Getting Started
+- [ ] Five setup steps appear in correct order with page references.
+- [ ] Marking steps complete updates progress and survives a reload.
+- [ ] Each setup step can be reopened and its completion toggled.
+- [ ] Eight gameplay phases appear in rulebook order.
+- [ ] Phase cards display purpose, ordered steps, notes and page references.
+- [ ] Travel is clearly described as part of Explore, not as a ninth phase.
+- [ ] Shade victory and defeat conditions are accurate.
+- [ ] Final Location wording ambiguity is visible and not silently resolved.
+- [ ] Worked example is distinguished from normal setup.
+- [ ] Twin Flames is signposted as a separate two-player variant.
+
+## Campaign
+- [ ] Create a new active game with Luminary, Profession, Shade and difficulty.
+- [ ] Optional Companion, custom rating and notes can be saved.
+- [ ] Only one active game can exist at a time.
+- [ ] Round count can be incremented and persists.
+- [ ] Active game details can be edited without losing the start date.
+- [ ] Finishing a game requires an outcome and records date / rounds / notes.
+- [ ] Add a past game with an outcome.
+- [ ] History filters show the correct games and totals.
+- [ ] Historical details can be inspected and edited.
+- [ ] Delete requires confirmation and removes only the selected record.
+- [ ] Data survives app reload in the same browser.
+- [ ] The local-only storage notice is clear.
+- [ ] Previous IndexedDB active session is migrated once if present; the old record is not silently deleted.
+
+## Rules search
+- [ ] Exact-title, partial-term and multi-word searches work.
+- [ ] Search matches titles, summaries, steps and rule explanation text.
+- [ ] All / Round phases / Core concepts filters work.
+- [ ] Clear search restores popular references.
+- [ ] No-result state offers a useful recovery suggestion.
+- [ ] Every result opens the correct detail and page reference.
+- [ ] Related rules links work.
 
 ## Mobile and accessibility
-- [ ] iPhone Safari portrait layout has no horizontal overflow.
-- [ ] Bottom navigation respects the home indicator safe area.
-- [ ] Touch targets are comfortably tappable.
-- [ ] Text zoom and browser zoom do not clip content.
-- [ ] VoiceOver labels and focus order are sensible.
-- [ ] Keyboard focus is visible.
-- [ ] Reduced-motion preference is respected.
+- [ ] Controls are comfortably tappable (minimum 44px target).
+- [ ] Bottom navigation respects the iPhone home-indicator safe area.
+- [ ] Browser text scaling and zoom do not clip controls.
+- [ ] Labels, VoiceOver reading order and keyboard focus are sensible.
+- [ ] Focus state is visible and reduced-motion is respected.
+- [ ] Forms do not cause horizontal scrolling.
 
-## PWA and offline
+## PWA
 - [ ] Manifest is recognised by Safari.
-- [ ] Add to Home Screen launches the app in standalone mode.
+- [ ] Add to Home Screen launches in standalone mode.
 - [ ] First online visit populates the cache.
-- [ ] Reload, navigation and search work offline.
-- [ ] A new deployment updates the cached app shell.
+- [ ] Reload, navigation and Rules search work offline.
+- [ ] Campaign and checklist data remain available offline.
+- [ ] A new deployment updates cached assets.
 - [ ] No core app dependency requires a third-party CDN.
 
 ## Release
 - [ ] GitHub Pages workflow completes successfully.
-- [ ] Published repository subpath works.
-- [ ] Cover art and any selected reference images have source/rights records before public release.
+- [ ] Published project subpath works.
+- [ ] iPhone Safari manual acceptance is completed before release is described as device-tested.

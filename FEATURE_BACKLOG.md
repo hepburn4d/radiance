@@ -1,86 +1,61 @@
-# Radiance Companion — Feature Backlog
+# Product scope — Radiance Game Companion
 
-**Product direction:** Tracker-first, hybrid solo companion for the physical board game.  
-**Status vocabulary:** Proposed · Agreed · In Development · Implemented · Tested · Deferred · Rejected.  
-**Current delivery stage:** Stage 0 — documentation alignment.
+The app exists to make it easier to start playing Radiance, keep a record of multiple games, and look up rules quickly. It is a companion to the physical game, not a digital replacement.
 
-The physical game remains authoritative. The app records player-entered state, assists with calculations and provides rules guidance. It must not silently make player decisions or resolve card-specific effects.
+## Product principles
 
-## Agreed product direction
+- Exactly three top-level destinations: Getting Started, Campaign and Rules.
+- Mobile-first iPhone portrait layout; touch-friendly, readable and quick to navigate.
+- Preserve the parchment, deep violet, slate, muted red and gold palette, with restrained card framing and serif display typography.
+- The physical board, player mats, cards and printed rulebook remain authoritative.
+- Prefer clear guidance and reliable references over automatic resolution of card-specific decisions.
+- Local-first operation; avoid accounts, server costs and unnecessary dependencies.
+- Keep the app useful offline after its initial successful load.
 
-- Primary play mode for the MVP: solo.
-- Interaction model: hybrid tracker, phase assistant and searchable rules reference.
-- Tracker-first: the active game dashboard is the main operational home during play.
-- Phase navigation is guided but never locked; the player can move to another app area and return without losing the selected phase.
-- Existing Rules and Guide functionality remain available.
-- Local save/resume and Undo Last Change are included.
-- PWA installation and offline continuation are first-release requirements, subject to real-device verification.
-- Keep player state separate from shared world state so Twin Flames can be considered later.
-- Mobile-first, iPhone portrait, touch-friendly, concise and accessible.
+## Feature backlog
 
-## MVP feature backlog
-
-| Feature | Priority | Status | Notes |
+| Feature | Priority | Status | Description |
 |---|---|---|---|
-| Active game dashboard | Must Have | Agreed | Operational home during an active game |
-| Solo game setup | Must Have | Agreed | Luminary, Profession, difficulty, Shade and Companion configuration |
-| Player resource tracking | Must Have | Agreed | HP, Wounds, Light, XP, Beacons and relevant tracks |
-| Shared world-state tracking | Must Have | Agreed | Location, Progress, Threat tokens, Paths, Obstacles, Treachery and Shade Influence |
-| Enemy tracking | Must Have | Agreed | Enemy identity, area, HP/Wounds and relevant state |
-| Hybrid phase assistant | Must Have | Agreed | Eight phases, contextual checklist and free navigation |
-| Rules reference and search | Must Have | Agreed | Preserve canonical content and source references |
-| Shared calculation functions | Must Have | Agreed | Combat, Darkness, Exploration, Travel, Refresh and Difficulty where validated |
-| Automatic local save/resume | Must Have | Agreed | IndexedDB proposed for game saves |
-| Undo Last Change | Must Have | Agreed | Recover from accidental taps; retention to be specified in Stage 1 |
-| PWA installation and offline continuation | Must Have | Agreed | Existing scaffolding to be extended and tested |
-| Export/import game save | Should Have | Proposed | Recovery beyond browser storage |
-| Game-state change history | Should Have | Proposed | Supports Undo and troubleshooting |
-| Search aliases and keywords | Should Have | Proposed | Improve findability |
-| Bookmarks / recent rules | Could Have | Proposed | Reassess after core flow testing |
-| Card database | Could Have | Proposed | Requires accurate source data and rights review |
+| Setup walkthrough | Must Have | Implemented | Five ordered setup steps with source page numbers and first-game recommendations |
+| Setup checklist | Must Have | Implemented | Mark steps done; progress is retained in the browser |
+| First-round walkthrough | Must Have | Implemented | Eight phases, purpose, ordered reminders, caveats and rule links |
+| Continuing-game guidance | Must Have | Implemented | Travel, Shade encounter, victory and defeat conditions |
+| Rules search | Must Have | Implemented | Keyword search across phase and concept references |
+| Rule categories and page references | Must Have | Implemented | Round phases / core concepts and printed rulebook pages |
+| Campaign journal | Must Have | Implemented | One active game plus multiple completed or abandoned records |
+| Campaign record details | Must Have | Implemented | Luminary, Profession, Shade, difficulty, Companion, date, rounds, outcome and notes |
+| Local persistence | Must Have | Implemented | Records remain in the current browser on this device |
+| Legacy active-game migration | Should Have | Implemented | Attempts to import the previous active phase-tracker record |
+| PWA shell | Should Have | Implemented in code; device test pending | Manifest and versioned service-worker cache |
+| iPhone Safari acceptance | Must Have | Proposed | Verify touch, forms, storage, install and offline behaviour on device |
+| Campaign export / import | Could Have | Deferred | Recovery and transfer between devices |
+| Twin Flames walkthrough | Could Have | Deferred | Separate two-player variant, outside the solo first-game guide |
+| Full card / enemy database | Could Have | Deferred | Requires complete validated source data and IP review |
+| Combat, travel or EP calculators | Not Required for this release | Deferred | Only add after separate accuracy review and agreement |
+| Board-state tracker / phase engine | Not Required for this release | Rejected for this reset | Campaign is a journal, not an interactive game-state engine |
+| Accounts, cloud sync or backend | Not Required | Rejected | Avoid identity and server complexity |
 
-## Hybrid interaction principles
+## Screen model
 
-- The selected phase and the currently displayed screen are separate state.
-- Opening Player, Enemies, Location, Tools or Rules must not change the selected phase.
-- The player can revisit a phase or correct an earlier entry.
-- Phase completion is explicit and reversible where practical; navigation does not advance a phase.
-- Conditional phase flow must follow validated rules. For example, Explore may be skipped when no EP is allocated to Location exploration.
-- Make clear whether a value is player-entered, calculated, suggested or awaiting confirmation.
+**Getting Started:** landing content, the five-step setup, first-game recommendations, the eight phase walkthrough and a concise explanation of the journey beyond round one. Travel is described as part of Explore, not as an extra phase.
 
-## Deferred future capabilities
+**Campaign:** active-game summary and journal history. Starting a game captures its configuration. The player can increment rounds, edit details, finish with Victory / Defeat / Abandoned, and record a past game. The journal is local-only.
 
-| Feature | Status | Boundary |
-|---|---|---|
-| Twin Flames / cooperative mode | Deferred | Keep player state separate from shared world state; no 2-player UI in MVP |
-| Side Quests, Blitz and Location Barons | Deferred | Add after core solo rules and state are validated |
-| Campaign history and achievements | Deferred | Not required for first release |
-| Online multiplayer synchronisation | Deferred | No backend or real-time sync |
-| Accounts and cloud saves | Rejected for MVP | Avoid backend and identity complexity |
-| AI rules answers | Rejected for MVP | Prefer deterministic local reference |
-| Automatic card-effect resolution | Rejected for MVP | Card text and player decisions remain authoritative |
-| Random generators and probability analysis | Deferred | Reassess against a specific gameplay need |
+**Rules:** fast search, category filters, relevant phase/concept summaries and printed rulebook references.
 
-## Existing functionality to preserve
+## Accuracy and content policy
 
-Home, Guide and Rules navigation; five setup references; eight phase references; contextual topic entries and printed page references; local rules search; hash-based navigation; GitHub Pages subpath compatibility; existing visual identity and PWA shell.
+- Rulebook instructions take precedence over examples and assistant explanation.
+- Use the worked example to illustrate decisions, not to define standard setup.
+- Shade cards override default Shade rules where their text says so.
+- Expose the Final Location Explore Value wording issue rather than silently treating it as a confirmed Resistance adjustment.
+- No full card-text transcription or image reproduction is required.
 
-## Source of truth and accuracy
+## Release gates
 
-- Official supplied rulebook and supporting documents are authoritative.
-- Record printed page references for player-facing rules and calculations.
-- Distinguish confirmed rules, examples, recommendations, app explanations and unresolved ambiguities.
-- Never silently resolve a rulebook ambiguity.
-- Calculation functions must be tested independently of the UI.
-- Do not mark a feature Implemented or Tested until the corresponding work and tests have actually happened.
-
-## Delivery stages
-
-0. Documentation alignment — update product, screen, architecture and project status documents. No application code.
-1. Game foundation and persistence — state model, local saves, migration/versioning, dashboard shell and hybrid navigation.
-2. Setup and player tracking — configuration and player resources.
-3. World and enemy tracking — Location, shared world state, Quest/Player areas and enemy state.
-4. Phase assistant and calculations — phase flow, calculators and refresh support.
-5. Offline hardening and release testing — PWA cache, recovery, mobile Safari, accessibility and regression.
-
-Each stage is reviewed before the next begins. Stage 0 is the only currently authorised implementation activity.
+1. Confirm source-derived content and page references.
+2. Confirm all three destinations and navigation on desktop and iPhone.
+3. Check campaign create/edit/finish/archive/delete and browser persistence.
+4. Check keyword search, categories and deep links.
+5. Confirm GitHub Pages build and PWA asset loading.
+6. Complete iPhone Safari installation and offline acceptance before describing those behaviours as tested.

@@ -1,101 +1,68 @@
-# Radiance Companion — Approved Implementation Plan
+# Radiance Companion — Rebuild and Delivery Record
 
 **Repository:** https://github.com/hepburn4d/radiance  
-**Base branch:** `main`  
-**Product direction:** Tracker-first hybrid solo companion  
-**Status:** Approved staged direction  
-**Current authorised work:** Stage 0 only
+**Branch:** main  
+**Product direction:** mobile-first companion with three sections  
+**Release shape:** static HTML, CSS and JavaScript on GitHub Pages
 
-## Product decisions
+## Agreed product
 
-- MVP is solo-first.
-- Interaction model is hybrid: game tracker + phase assistant + searchable rules.
-- The selected phase is persistent game state and independent of the displayed screen.
-- The player may navigate freely between Game, Player, World, Enemies, Tools and Rules.
-- Existing Home/Guide/Rules and canonical rule content must be preserved.
-- Local save/resume is required.
-- Undo Last Change is included in the initial tracker.
-- PWA installation and offline continuation are required, but cannot be called tested until verified on a real iPhone.
-- Static HTML/CSS/JavaScript and GitHub Pages remain the technical direction.
-- No backend, accounts, cloud sync or online multiplayer in the MVP.
-- Player-specific state and shared world state must be separate.
-- Twin Flames and optional modules remain deferred.
+The app exists to help a player get started, keep a record of multiple games and find rules quickly. It is not a digital board-state engine.
 
-## Repository baseline
+1. **Getting Started** — setup walkthrough, persistent setup checklist, first-round guide and short guidance for continuing through Travel and the Shade encounter.
+2. **Campaign** — one active game plus an editable journal of previous games, including Victory, Defeat and Abandoned outcomes.
+3. **Rules** — local keyword search across the rule phases and concept references, with category filters and printed page numbers.
 
-The inspected `main` branch contains `index.html`, `js/app.js`, `css/app.css`, `data/content.json` (5 setup entries, 8 phases, 15 topics), Home/Guide/Rules navigation, local search, `manifest.webmanifest`, `service-worker.js`, an SVG app icon, a Pages workflow, content validation and a manual acceptance checklist.
+The existing parchment, violet, slate, red and gold palette and restrained tactile presentation are retained.
 
-The tracker, game-state model, IndexedDB persistence, Undo and new calculator suite are not present in the inspected source.
+## Source-of-truth decisions
 
-## Delivery stages
+- The supplied 128-page rulebook is authoritative.
+- The supplied 20-page turn example is used to illustrate decisions, not define normal setup.
+- First-game pairing recommendations: Courage / Wayfarer, Justice / Wayfarer, or Temperance / Scorchwright (rulebook p.14).
+- First Shade recommendations: Greed or Pride (p.19).
+- First-game difficulty recommendations: Ember or Spark (p.21; starting XP and Companion details pp.70–71).
+- A standard round contains eight phases; Travel occurs inside Explore, not as a ninth phase (pp.42–60).
+- Victory requires defeating the Shade, exploring the Final Location and surviving to the end of the round after both requirements are complete (p.68).
+- Final Location EV wording is flagged for review: p.69 refers to the “progress track on the corruption mat”, while standard Explore Value on p.54 refers to the Resistance Track. The companion does not silently reinterpret this wording.
 
-### Stage 0 — Documentation alignment
+See SOURCE_AUDIT.md for the source findings and ambiguity register.
 
-**Status:** In Development (documentation only)
+## Implementation record
 
-Update the README, feature backlog, design principles, screen specification and technical plan so they describe the agreed hybrid MVP and actual repository state. Add this staged delivery plan.
+| Area | Status | Notes |
+|---|---|---|
+| Home and three-section navigation | Implemented | Getting Started, Campaign, Rules only |
+| Getting Started setup | Implemented | Five ordered steps, first-game suggestions, persistent checklist |
+| First-round guide | Implemented | Eight phase cards with links and source references |
+| Beyond-round guidance | Implemented | Travel, Shade, victory, defeat and Final Location caveat |
+| Rules | Implemented | Keyword search, category filters, topic and phase detail |
+| Campaign journal | Implemented | Active game, create/edit/finish, past records, outcomes, rounds, notes and filters |
+| Local journal persistence | Implemented | Browser local storage; local to this device |
+| Legacy active-session migration | Implemented in code | Attempts to read previous IndexedDB active record; old phase / Undo snapshots are not retained |
+| Responsive design | Implemented in code | Mobile-first; iPhone portrait, safe areas and reduced-motion rules |
+| PWA shell | Implemented in code | Manifest and service-worker caching; actual iPhone install/offline acceptance is pending |
+| Automated content/search/app-shell checks | Implemented in repository | Run by the GitHub Pages workflow |
+| iPhone Safari manual acceptance | Proposed | Must be completed on the target device before claiming device testing |
 
-Constraints:
-- No changes to application HTML, CSS, JavaScript, JSON content, PWA manifest, service worker, assets, tests or deployment workflow.
-- No deployment or merge to `main`.
-- Submit documentation changes for review on a focused branch.
+## Explicit boundaries
 
-**Exit criteria:** project documents agree; existing app/PWA are described accurately; no application code or runtime behaviour changes.
+- Campaign is a personal history log, not a campaign mode in the board game and not a live state tracker.
+- Journal data is stored in the browser on the current device. There is no account, server sync or cloud backup.
+- The physical board, cards, mats and rulebook remain authoritative.
+- The companion does not automatically resolve card-specific effects or calculate Combat, EP allocation, Travel distance or the Final Location EV ambiguity.
+- Full card databases, reproduction of copyrighted artwork/text, Twin Flames guidance beyond signposting, optional modules, accounts, cloud sync and online multiplayer are out of scope for this rebuild.
 
-### Stage 1 — Game foundation and persistence
+## Release verification
 
-**Status:** Proposed
+Automated checks are part of the Pages workflow:
+- Node syntax checks for the application and search module.
+- Content validation for five setup steps, eight phases, topic metadata and related references.
+- Rules-search tests for title, phrase, category and no-result behaviour.
+- App-shell checks for navigation, styling, manifest and cache dependencies.
 
-Design and implement a versioned state schema; separate configuration, player state, shared world state, enemies and round/phase state; IndexedDB save/load; new game/resume flow; change history and Undo; dashboard shell and hybrid navigation.
-
-**Exit criteria:** create a test game, change state, reload and resume; navigation preserves the selected phase; Undo reverses the last supported change; existing Rules/Guide/search regression checks pass.
-
-### Stage 2 — Setup and player tracking
-
-**Status:** Proposed
-
-Implement solo setup for Luminary, Profession, difficulty, Shade and applicable Companion configuration; track HP/Wounds, Light, XP, Beacons, Corruption, Distance, Threat, Resistance, Growth and supported skill/Companion state.
-
-**Exit criteria:** initialise a solo game from documented setup rules; verify starting values against official rulebook pages; boundary and persistence tests pass.
-
-### Stage 3 — World and enemy tracking
-
-**Status:** Proposed
-
-Implement current Location and coordinates, Progress and Explore Value, Threat tokens, Paths, Obstacles, deferred Locations, Quest and Player areas, enemy records/movement/Wounds/defeat, Treachery and Shade Influence.
-
-**Exit criteria:** represent core solo state without duplicating unnecessary card text; validate enemy ordering, movement and Location transitions; save/resume and Undo remain correct.
-
-### Stage 4 — Phase assistant and calculations
-
-**Status:** Proposed
-
-Implement eight-phase assistant and conditional phase flow; shared combat, Darkness, Exploration, Travel, Refresh and Difficulty calculations; contextual rules links and printed source references.
-
-**Exit criteria:** calculation tests pass against rulebook examples and confirmed edge cases; unresolved rules are flagged; a representative solo round can be followed with the hybrid app.
-
-### Stage 5 — Offline hardening and release testing
-
-**Status:** Proposed
-
-Extend existing PWA infrastructure; cache runtime modules and required data; version/update caches; verify IndexedDB persistence offline; add storage recovery messaging; test Add to Home Screen, standalone launch, offline reload and cache updates; complete iPhone Safari accessibility and regression checks.
-
-**Exit criteria:** a saved game can be resumed and used offline after initial caching on a real iPhone; cache update and recovery tests pass; release claims match actual test results.
-
-## Cross-stage quality gates
-
-- Official Radiance documentation is the rules source of truth.
-- Every player-facing rule/calculation includes printed page references.
-- Distinguish confirmed rules, ambiguity, working interpretation and agreed app behaviour.
-- Pure calculations are tested independently of the UI.
-- Existing reference functionality is regression-tested.
-- Mobile Safari, touch, accessibility and offline constraints are considered throughout.
-- No stage begins until the previous stage has been reviewed and approved.
-
-## Explicit non-goals for the MVP
-
-Twin Flames UI; Side Quests, Blitz and Location Barons management; campaign history; online multiplayer or cloud synchronisation; user accounts; AI rules answers; automatic resolution of card-specific effects; full reproduction of card text/artwork without rights review.
+Manual acceptance is recorded in tests/MANUAL_ACCEPTANCE.md. iPhone Safari visual/touch testing, Add to Home Screen, local Campaign persistence and offline reload/navigation remain unverified until performed on a real device.
 
 ## Change control
 
-Each stage is a separate reviewable increment. The implementation branch must not be merged to `main` or deployed until the user has reviewed the change. This plan does not authorise work beyond the current stage.
+The requested reset authorises this three-section rebuild on main. Further product areas should be proposed and reviewed separately; no extra tracker, calculator or database features should be added without agreement.

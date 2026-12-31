@@ -1,33 +1,38 @@
-const CACHE_NAME = "radiance-companion-v8";
+const CACHE_NAME = "radiance-companion-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./css/app.css",
   "./js/app.js",
   "./js/game-state.js",
+  "./js/content-search.js",
   "./data/content.json",
   "./manifest.webmanifest",
   "./assets/icons/app-icon.svg"
 ];
+
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("radiance-companion-") && key !== CACHE_NAME).map(key => caches.delete(key))))
+  );
   self.clients.claim();
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => {
-    const network = fetch(request).then(response => {
-      if (response && response.ok) {
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok && response.type === "basic") {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(() => cached);
-    return cached || network;
-  }));
+    }).catch(() => caches.match("./index.html")))
+  );
 });

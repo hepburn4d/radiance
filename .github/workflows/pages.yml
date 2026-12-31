@@ -25,7 +25,10 @@ jobs:
       - name: Validate application source and content
         run: |
           node --check js/app.js
+          node --check js/content-search.js
           node tests/validate-content.mjs
+          node tests/validate-search.mjs
+          node tests/validate-app-shell.mjs
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
