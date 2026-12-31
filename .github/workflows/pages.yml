@@ -1,4 +1,4 @@
-name: Deploy Radiance Companion to GitHub Pages
+name: Deploy Radiance Companion — Getting Started, Campaign and Rules
 
 on:
   push:
